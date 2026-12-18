@@ -1,0 +1,27 @@
+# CPU-only PyTorch keeps the deployment small (no CUDA libraries needed).
+# Streamlit Community Cloud runs Linux with Python 3.12; the direct wheel avoids
+# uv's multi-index conflict and saves ~2 GB of NVIDIA packages.
+torch @ https://download.pytorch.org/whl/cpu/torch-2.15.0%2Bcpu-cp312-cp312-manylinux_2_28_x86_64.whl ; sys_platform == "linux" and python_version == "3.12"
+torch @ https://download.pytorch.org/whl/cpu/torch-2.15.0%2Bcpu-cp313-cp313-manylinux_2_28_x86_64.whl ; sys_platform == "linux" and python_version == "3.13"
+torch==2.15.0 ; sys_platform != "linux" or (python_version != "3.12" and python_version != "3.13")
+
+# Load settings from the .env file (on hosting, secrets/variables are real env vars)
+python-dotenv==1.2.4
+
+# Turn text into embeddings (runs locally, free)
+sentence-transformers==6.3.0
+
+# Local vector database
+chromadb==1.5.9
+
+# BM25 keyword search (local, free) for hybrid retrieval
+rank-bm25==0.2.2
+
+# Progress bars for building the index
+tqdm==4.70.2
+
+# HTTP client for the LLM REST APIs (Groq by default; Gemini optional)
+requests==2.34.2
+
+# Web interface
+streamlit==1.68.0

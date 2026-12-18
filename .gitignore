@@ -1,0 +1,30 @@
+# Secrets
+.env
+.streamlit/secrets.toml
+
+# Generated vector database (rebuild with: python src/index.py)
+data/chroma/
+
+# Generated answers (rebuild by deleting this file)
+data/answer_cache.json
+
+# Generated daily question counter
+data/usage.json
+
+# Generated clean deployment bundle (scripts/prepare_deploy.py)
+build/
+
+# Generated judge verdicts from eval runs
+eval/judge_cache.json
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
