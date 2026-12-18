@@ -1,0 +1,2534 @@
+{
+  "generated_at": "2026-12-18T16:45:25",
+  "completed": true,
+  "provider": "gemini",
+  "answer_model": "gemini-3.5-flash-lite",
+  "judge_model": "gemini-3.5-flash-lite",
+  "top_k": 5,
+  "delay_seconds": 4.0,
+  "summary": {
+    "total": 50,
+    "scored": 50,
+    "errors": 0,
+    "error_ids": [],
+    "answerable_total": 40,
+    "answerable_scored": 40,
+    "unanswerable_total": 10,
+    "unanswerable_scored": 10,
+    "retrieval_hits": 40,
+    "retrieval_hit_rate": 1.0,
+    "answer_in_context_count": 37,
+    "answer_in_context_rate": 0.925,
+    "correct": 37,
+    "partly": 2,
+    "wrong": 1,
+    "correct_rate": 0.925,
+    "partly_rate": 0.05,
+    "wrong_rate": 0.025,
+    "unanswerable_refused": 10,
+    "refusal_accuracy": 1.0,
+    "answerable_wrongly_refused": 0,
+    "false_refusal_rate": 0.0,
+    "hallucinations": 0,
+    "hallucination_rate": 0.0
+  },
+  "results": [
+    {
+      "id": "q001",
+      "question": "After creating your first FastAPI file and running the development server, where does the output say the app is served locally, and where are the interactive API docs?",
+      "answerable": true,
+      "expected_source": "data/raw/tutorial/first-steps.md",
+      "reference_answer": "The output shows the app served on your local machine at 127.0.0.1:8000, with the interactive API documentation at http://127.0.0.1:8000/docs.",
+      "status": "scored",
+      "answer": "Based on the documentation, the live server output indicates that the app is served locally at `http://127.0.0.1:8000`, and the documentation (interactive API docs) can be found at `http://127.0.0.1:8000/docs` [1], [2], [4].",
+      "cited_sources": [
+        {
+          "source": "data/raw/tutorial/first-steps.md",
+          "heading": "First Steps"
+        },
+        {
+          "source": "data/raw/tutorial/index.md",
+          "heading": "Run the code"
+        },
+        {
+          "source": "data/raw/index.md",
+          "heading": "Run it"
+        }
+      ],
+      "retrieved_sources": [
+        {
+          "source": "data/raw/tutorial/first-steps.md",
+          "heading": "First Steps",
+          "score": 0.033
+        },
+        {
+          "source": "data/raw/tutorial/index.md",
+          "heading": "Run the code",
+          "score": 0.031
+        },
+        {
+          "source": "data/raw/deployment/index.md",
+          "heading": "Deployment Strategies",
+          "score": 0.029
+        },
+        {
+          "source": "data/raw/index.md",
+          "heading": "Run it",
+          "score": 0.028
+        },
+        {
+          "source": "data/raw/tutorial/first-steps.md",
+          "heading": "Recap",
+          "score": 0.028
+        }
+      ],
+      "retrieval_hit": true,
+      "answer_in_context": true,
+      "context_judge_raw": "yes",
+      "refused": false,
+      "verdict": "correct",
+      "hallucination": false,
+      "judge_raw": "correct",
+      "error": null
+    },
+    {
+      "id": "q002",
+      "question": "How do you declare a path parameter in a route such as /items/{item_id}?",
+      "answerable": true,
+      "expected_source": "data/raw/tutorial/path-params.md",
+      "reference_answer": "Declare it using Python format-string syntax in the path, e.g. /items/{item_id}; the value is passed to your function as the item_id argument, with type conversion and validation if you annotate its type.",
+      "status": "scored",
+      "answer": "You can declare path parameters or variables with the same syntax used by Python format strings [1].",
+      "cited_sources": [
+        {
+          "source": "data/raw/tutorial/path-params.md",
+          "heading": "Path parameters with types"
+        }
+      ],
+      "retrieved_sources": [
+        {
+          "source": "data/raw/tutorial/path-params.md",
+          "heading": "Path parameters with types",
+          "score": 0.033
+        },
+        {
+          "source": "data/raw/tutorial/query-params.md",
+          "heading": "Required query parameters",
+          "score": 0.031
+        },
+        {
+          "source": "data/raw/tutorial/bigger-applications.md",
+          "heading": "Another module with `APIRouter`",
+          "score": 0.031
+        },
+        {
+          "source": "data/raw/tutorial/query-params.md",
+          "heading": "Optional parameters",
+          "score": 0.03
+        },
+        {
+          "source": "data/raw/advanced/templates.md",
+          "heading": "Template `url_for` Arguments",
+          "score": 0.029
+        }
+      ],
+      "retrieval_hit": true,
+      "answer_in_context": true,
+      "context_judge_raw": "yes",
+      "refused": false,
+      "verdict": "partly",
+      "hallucination": false,
+      "judge_raw": "partly",
+      "error": null
+    },
+    {
+      "id": "q003",
+      "question": "Which function parameters does FastAPI automatically treat as query parameters?",
+      "answerable": true,
+      "expected_source": "data/raw/tutorial/query-params.md",
+      "reference_answer": "Function parameters that are not part of the path parameters are automatically interpreted as query parameters — the key-value pairs that go after ? in a URL, separated by & characters.",
+      "status": "scored",
+      "answer": "Based on the provided documentation, FastAPI recognizes function parameters as query parameters in the following ways:\n\n* Parameters declared with `Query()` [1].\n* Parameters of a **singular type** (like `int`, `float`, `str`, `bool`, etc.) [3].\n* Parameters that are not declared in the path and are not Pydantic models (FastAPI is smart enough to recognize when a parameter is not a path parameter, making it a query parameter) [4].",
+      "cited_sources": [
+        {
+          "source": "data/raw/reference/parameters.md",
+          "heading": "Request Parameters"
+        },
+        {
+          "source": "data/raw/tutorial/body.md",
+          "heading": "Request body + path + query parameters"
+        },
+        {
+          "source": "data/raw/tutorial/query-params.md",
+          "heading": "Optional parameters"
+        }
+      ],
+      "retrieved_sources": [
+        {
+          "source": "data/raw/reference/parameters.md",
+          "heading": "Request Parameters",
+          "score": 0.03
+        },
+        {
+          "source": "data/raw/tutorial/query-params.md",
+          "heading": "Query parameter type conversion",
+          "score": 0.03
+        },
+        {
+          "source": "data/raw/tutorial/body.md",
+          "heading": "Request body + path + query parameters",
+          "score": 0.03
+        },
+        {
+          "source": "data/raw/tutorial/query-params.md",
+          "heading": "Optional parameters",
+          "score": 0.029
+        },
+        {
+          "source": "data/raw/tutorial/dependencies/classes-as-dependencies.md",
+          "heading": "Classes as dependencies",
+          "score": 0.028
+        }
+      ],
+      "retrieval_hit": true,
+      "answer_in_context": true,
+      "context_judge_raw": "yes",
+      "refused": false,
+      "verdict": "correct",
+      "hallucination": false,
+      "judge_raw": "correct",
+      "error": null
+    },
+    {
+      "id": "q004",
+      "question": "How do you declare the data model for a JSON request body in FastAPI?",
+      "answerable": true,
+      "expected_source": "data/raw/tutorial/body.md",
+      "reference_answer": "Import BaseModel from pydantic and declare your data model as a class that inherits from BaseModel, then declare that model as a parameter.",
+      "status": "scored",
+      "answer": "To declare the data model for a JSON request body in FastAPI, you declare the parameter in your *path operation* the same way you declared path and query parameters, and declare its type as the model you created [1].",
+      "cited_sources": [
+        {
+          "source": "data/raw/tutorial/body.md",
+          "heading": "Results"
+        }
+      ],
+      "retrieved_sources": [
+        {
+          "source": "data/raw/tutorial/body.md",
+          "heading": "Results",
+          "score": 0.032
+        },
+        {
+          "source": "data/raw/tutorial/body-multiple-params.md",
+          "heading": "Multiple body parameters",
+          "score": 0.031
+        },
+        {
+          "source": "data/raw/tutorial/body-multiple-params.md",
+          "heading": "Singular values in body",
+          "score": 0.029
+        },
+        {
+          "source": "data/raw/tutorial/body-multiple-params.md",
+          "heading": "Embed a single body parameter",
+          "score": 0.028
+        },
+        {
+          "source": "data/raw/tutorial/request-files.md",
+          "heading": "What is \"Form Data\"",
+          "score": 0.028
+        }
+      ],
+      "retrieval_hit": true,
+      "answer_in_context": false,
+      "context_judge_raw": "no",
+      "refused": false,
+      "verdict": "partly",
+      "hallucination": false,
+      "judge_raw": "partly",
+      "error": null
+    },
+    {
+      "id": "q005",
+      "question": "What does 'dependency injection' mean according to the FastAPI Dependencies documentation?",
+      "answerable": true,
+      "expected_source": "data/raw/tutorial/dependencies/index.md",
+      "reference_answer": "Your code declares what dependencies it needs, and the system (FastAPI) takes care of providing those needed dependencies — 'injecting' them into your code.",
+      "status": "scored",
+      "answer": "According to the FastAPI documentation, \"Dependency Injection\" means that there is a way for your code (such as your path operation functions) to declare things that it requires to work and use, which are called \"dependencies\" [1]. The system (FastAPI) then takes care of doing whatever is needed to provide your code with those needed dependencies, or \"inject\" them [1].",
+      "cited_sources": [
+        {
+          "source": "data/raw/tutorial/dependencies/index.md",
+          "heading": "What is \"Dependency Injection\""
+        }
+      ],
+      "retrieved_sources": [
+        {
+          "source": "data/raw/tutorial/dependencies/index.md",
+          "heading": "What is \"Dependency Injection\"",
+          "score": 0.033
+        },
+        {
+          "source": "data/raw/tutorial/dependencies/index.md",
+          "heading": "Simple and Powerful",
+          "score": 0.031
+        },
+        {
+          "source": "data/raw/tutorial/dependencies/index.md",
+          "heading": "Simple usage",
+          "score": 0.031
+        },
+        {
+          "source": "data/raw/tutorial/dependencies/index.md",
+          "heading": "**FastAPI** plug-ins",
+          "score": 0.029
+        },
+        {
+          "source": "data/raw/tutorial/dependencies/classes-as-dependencies.md",
+          "heading": "Classes as dependencies",
+          "score": 0.029
+        }
+      ],
+      "retrieval_hit": true,
+      "answer_in_context": true,
+      "context_judge_raw": "yes",
+      "refused": false,
+      "verdict": "correct",
+      "hallucination": false,
+      "judge_raw": "correct",
+      "error": null
+    },
+    {
+      "id": "q006",
+      "question": "When do FastAPI background tasks run in relation to the response?",
+      "answerable": true,
+      "expected_source": "data/raw/tutorial/background-tasks.md",
+      "reference_answer": "Background tasks are defined to be run after returning a response, for operations the client does not have to wait for before receiving the response.",
+      "status": "scored",
+      "answer": "FastAPI background tasks run *after* returning a response [5].",
+      "cited_sources": [
+        {
+          "source": "data/raw/tutorial/background-tasks.md",
+          "heading": "Background Tasks"
+        }
+      ],
+      "retrieved_sources": [
+        {
+          "source": "data/raw/tutorial/background-tasks.md",
+          "heading": "Dependency Injection",
+          "score": 0.032
+        },
+        {
+          "source": "data/raw/tutorial/background-tasks.md",
+          "heading": "Technical Details",
+          "score": 0.032
+        },
+        {
+          "source": "data/raw/reference/background.md",
+          "heading": "Background Tasks - `BackgroundTasks`",
+          "score": 0.031
+        },
+        {
+          "source": "data/raw/tutorial/middleware.md",
+          "heading": "Middleware",
+          "score": 0.031
+        },
+        {
+          "source": "data/raw/tutorial/background-tasks.md",
+          "heading": "Background Tasks",
+          "score": 0.031
+        }
+      ],
+      "retrieval_hit": true,
+      "answer_in_context": true,
+      "context_judge_raw": "yes",
+      "refused": false,
+      "verdict": "correct",
+      "hallucination": false,
+      "judge_raw": "correct",
+      "error": null
+    },
+    {
+      "id": "q007",
+      "question": "In the CORS documentation, what is an 'origin'?",
+      "answerable": true,
+      "expected_source": "data/raw/tutorial/cors.md",
+      "reference_answer": "An origin is the combination of protocol (http or https), domain, and port.",
+      "status": "scored",
+      "answer": "An origin is the combination of protocol (`http`, `https`), domain (`myapp.com`, `localhost`, `localhost.tiangolo.com`), and port (`80`, `443`, `8080`) [1].",
+      "cited_sources": [
+        {
+          "source": "data/raw/tutorial/cors.md",
+          "heading": "Steps"
+        }
+      ],
+      "retrieved_sources": [
+        {
+          "source": "data/raw/tutorial/cors.md",
+          "heading": "Steps",
+          "score": 0.033
+        },
+        {
+          "source": "data/raw/tutorial/cors.md",
+          "heading": "More info",
+          "score": 0.033
+        },
+        {
+          "source": "data/raw/tutorial/cors.md",
+          "heading": "Use `CORSMiddleware`",
+          "score": 0.032
+        },
+        {
+          "source": "data/raw/tutorial/middleware.md",
+          "heading": "Create a middleware",
+          "score": 0.031
+        },
+        {
+          "source": "data/raw/advanced/response-headers.md",
+          "heading": "Custom Headers",
+          "score": 0.03
+        }
+      ],
+      "retrieval_hit": true,
+      "answer_in_context": true,
+      "context_judge_raw": "yes",
+      "refused": false,
+      "verdict": "correct",
+      "hallucination": false,
+      "judge_raw": "correct",
+      "error": null
+    },
+    {
+      "id": "q008",
+      "question": "What should you use to test FastAPI applications, and what is it based on?",
+      "answerable": true,
+      "expected_source": "data/raw/tutorial/testing.md",
+      "reference_answer": "Starlette's TestClient, which thanks to Starlette makes testing FastAPI applications easy; it is based on HTTPX, which is designed based on Requests.",
+      "status": "scored",
+      "answer": "To test FastAPI applications, you can use [pytest](https://docs.pytest.org/) directly with **FastAPI** using `TestClient` [1]. \n\n`TestClient` is based on [HTTPX](https://www.python-httpx.org) [1], [4].",
+      "cited_sources": [
+        {
+          "source": "data/raw/tutorial/testing.md",
+          "heading": "Using `TestClient`"
+        },
+        {
+          "source": "data/raw/advanced/async-tests.md",
+          "heading": "Example"
+        }
+      ],
+      "retrieved_sources": [
+        {
+          "source": "data/raw/tutorial/testing.md",
+          "heading": "Using `TestClient`",
+          "score": 0.03
+        },
+        {
+          "source": "data/raw/tutorial/index.md",
+          "heading": "Run the code",
+          "score": 0.029
+        },
+        {
+          "source": "data/raw/deployment/index.md",
+          "heading": "Deployment Strategies",
+          "score": 0.027
+        },
+        {
+          "source": "data/raw/advanced/async-tests.md",
+          "heading": "Example",
+          "score": 0.027
+        },
+        {
+          "source": "data/raw/features.md",
+          "heading": "Starlette features",
+          "score": 0.026
+        }
+      ],
+      "retrieval_hit": true,
+      "answer_in_context": true,
+      "context_judge_raw": "yes",
+      "refused": false,
+      "verdict": "correct",
+      "hallucination": false,
+      "judge_raw": "correct",
+      "error": null
+    },
+    {
+      "id": "q009",
+      "question": "What is a middleware in a FastAPI application?",
+      "answerable": true,
+      "expected_source": "data/raw/tutorial/middleware.md",
+      "reference_answer": "A middleware is a function that works with every request before it is processed by any specific path operation, and also with every response before returning it.",
+      "status": "scored",
+      "answer": "A \"middleware\" is a function that works with every **request** before it is processed by any specific *path operation*, and also with every **response** before returning it [1].",
+      "cited_sources": [
+        {
+          "source": "data/raw/tutorial/middleware.md",
+          "heading": "Middleware"
+        }
+      ],
+      "retrieved_sources": [
+        {
+          "source": "data/raw/tutorial/middleware.md",
+          "heading": "Middleware",
+          "score": 0.033
+        },
+        {
+          "source": "data/raw/advanced/middleware.md",
+          "heading": "Adding ASGI middlewares",
+          "score": 0.03
+        },
+        {
+          "source": "data/raw/tutorial/middleware.md",
+          "heading": "Multiple middleware execution order",
+          "score": 0.029
+        },
+        {
+          "source": "data/raw/how-to/custom-request-and-route.md",
+          "heading": "Handling custom request body encodings",
+          "score": 0.027
+        },
+        {
+          "source": "data/raw/advanced/sub-applications.md",
+          "heading": "Sub-application",
+          "score": 0.027
+        }
+      ],
+      "retrieval_hit": true,
+      "answer_in_context": true,
+      "context_judge_raw": "yes",
+      "refused": false,
+      "verdict": "correct",
+      "hallucination": false,
+      "judge_raw": "correct",
+      "error": null
+    },
+    {
+      "id": "q010",
+      "question": "What does declaring a response model or return type do to the data returned by your API?",
+      "answerable": true,
+      "expected_source": "data/raw/tutorial/response-model.md",
+      "reference_answer": "FastAPI uses it to convert and filter the output data to the declared type: it will limit and filter the output data to what is defined in the return type.",
+      "status": "scored",
+      "answer": "Based on the documentation, declaring a response model or return type allows FastAPI to:\n\n* **Validate** the returned data (ensuring it is not missing fields and that app code is returning what it should) [1].\n* **Serialize** the returned data to JSON using Pydantic [1, 4].\n* Add a **JSON Schema** for the response in the OpenAPI path operation, which is used for automatic docs and automatic client code generation tools [1].\n* **Limit and filter** (or convert and filter) the output data to what is defined in the response model or return type [1, 2, 3].",
+      "cited_sources": [
+        {
+          "source": "data/raw/tutorial/response-model.md",
+          "heading": "Response Model - Return Type"
+        }
+      ],
+      "retrieved_sources": [
+        {
+          "source": "data/raw/tutorial/response-model.md",
+          "heading": "Response Model - Return Type",
+          "score": 0.032
+        },
+        {
+          "source": "data/raw/tutorial/response-model.md",
+          "heading": "`response_model` Parameter",
+          "score": 0.032
+        },
+        {
+          "source": "data/raw/tutorial/response-model.md",
+          "heading": "Return Type and Data Filtering",
+          "score": 0.03
+        },
+        {
+          "source": "data/raw/advanced/response-directly.md",
+          "heading": "How a Response Model Works",
+          "score": 0.029
+        },
+        {
+          "source": "data/raw/tutorial/sql-databases.md",
+          "heading": "Create with `HeroCreate` and return a `HeroPublic`",
+          "score": 0.029
+        }
+      ],
+      "retrieval_hit": true,
+      "answer_in_context": true,
+      "context_judge_raw": "yes",
+      "refused": false,
+      "verdict": "correct",
+      "hallucination": false,
+      "judge_raw": "correct",
+      "error": null
+    },
+    {
+      "id": "q011",
+      "question": "What must you install before you can receive uploaded files with File parameters?",
+      "answerable": true,
+      "expected_source": "data/raw/tutorial/request-files.md",
+      "reference_answer": "python-multipart — the docs say to first install python-multipart to receive uploaded files.",
+      "status": "scored",
+      "answer": "To receive uploaded files, you must first install `python-multipart` [1], [3].",
+      "cited_sources": [
+        {
+          "source": "data/raw/tutorial/request-files.md",
+          "heading": "Define `File` Parameters"
+        },
+        {
+          "source": "data/raw/tutorial/request-forms-and-files.md",
+          "heading": "Define `File` and `Form` parameters"
+        }
+      ],
+      "retrieved_sources": [
+        {
+          "source": "data/raw/tutorial/request-files.md",
+          "heading": "Define `File` Parameters",
+          "score": 0.032
+        },
+        {
+          "source": "data/raw/tutorial/request-files.md",
+          "heading": "File Parameters with `UploadFile`",
+          "score": 0.032
+        },
+        {
+          "source": "data/raw/tutorial/request-forms-and-files.md",
+          "heading": "Define `File` and `Form` parameters",
+          "score": 0.032
+        },
+        {
+          "source": "data/raw/tutorial/request-files.md",
+          "heading": "Multiple File Uploads",
+          "score": 0.032
+        },
+        {
+          "source": "data/raw/tutorial/request-files.md",
+          "heading": "What is \"Form Data\"",
+          "score": 0.03
+        }
+      ],
+      "retrieval_hit": true,
+      "answer_in_context": true,
+      "context_judge_raw": "yes",
+      "refused": false,
+      "verdict": "correct",
+      "hallucination": false,
+      "judge_raw": "correct",
+      "error": null
+    },
+    {
+      "id": "q012",
+      "question": "How do you define cookie parameters in FastAPI?",
+      "answerable": true,
+      "expected_source": "data/raw/tutorial/cookie-params.md",
+      "reference_answer": "You define Cookie parameters the same way you define Query and Path parameters, using the same structure.",
+      "status": "scored",
+      "answer": "You can define cookie parameters the same way you define `Query` and `Path` parameters [1], using `Cookie` [1], [2]. You declare the cookie parameters using the same structure as with `Path` and `Query`, and you can define the default value as well as all the extra validation or annotation parameters [1]. \n\nTo declare cookies, you need to use `Cookie`, because otherwise the parameters would be interpreted as query parameters [1]. You can also use a Pydantic model to declare a group of related cookies [2].",
+      "cited_sources": [
+        {
+          "source": "data/raw/tutorial/cookie-params.md",
+          "heading": "Declare `Cookie` parameters"
+        },
+        {
+          "source": "data/raw/tutorial/cookie-param-models.md",
+          "heading": "Cookies with a Pydantic Model"
+        }
+      ],
+      "retrieved_sources": [
+        {
+          "source": "data/raw/tutorial/cookie-params.md",
+          "heading": "Declare `Cookie` parameters",
+          "score": 0.033
+        },
+        {
+          "source": "data/raw/tutorial/cookie-param-models.md",
+          "heading": "Cookies with a Pydantic Model",
+          "score": 0.031
+        },
+        {
+          "source": "data/raw/tutorial/header-params.md",
+          "heading": "Declare `Header` parameters",
+          "score": 0.031
+        },
+        {
+          "source": "data/raw/reference/parameters.md",
+          "heading": "Request Parameters",
+          "score": 0.03
+        },
+        {
+          "source": "data/raw/tutorial/query-param-models.md",
+          "heading": "Summary",
+          "score": 0.03
+        }
+      ],
+      "retrieval_hit": true,
+      "answer_in_context": true,
+      "context_judge_raw": "yes",
+      "refused": false,
+      "verdict": "correct",
+      "hallucination": false,
+      "judge_raw": "correct",
+      "error": null
+    },
+    {
+      "id": "q013",
+      "question": "How does FastAPI by default map a parameter name to a header name, and how do you disable that conversion?",
+      "answerable": true,
+      "expected_source": "data/raw/tutorial/header-params.md",
+      "reference_answer": "By default Header converts underscore characters in parameter names to hyphens to extract and document the headers; set the convert_underscores parameter of Header to False to disable automatic conversion.",
+      "status": "scored",
+      "answer": "By default, `Header` will convert the parameter names characters from underscore (`_`) to hyphen (`-`) to extract and document the headers [5]. \n\nYou can disable this conversion by setting the parameter `convert_underscores` of `Header` to `False` [5].",
+      "cited_sources": [
+        {
+          "source": "data/raw/tutorial/header-params.md",
+          "heading": "Automatic conversion"
+        }
+      ],
+      "retrieved_sources": [
+        {
+          "source": "data/raw/tutorial/body-multiple-params.md",
+          "heading": "Multiple body parameters",
+          "score": 0.028
+        },
+        {
+          "source": "data/raw/tutorial/header-param-models.md",
+          "heading": "Optional Header Parameter Models",
+          "score": 0.027
+        },
+        {
+          "source": "data/raw/advanced/using-request-directly.md",
+          "heading": "Details about the `Request` object",
+          "score": 0.016
+        },
+        {
+          "source": "data/raw/tutorial/header-params.md",
+          "heading": "Declare `Header` parameters",
+          "score": 0.016
+        },
+        {
+          "source": "data/raw/tutorial/header-params.md",
+          "heading": "Automatic conversion",
+          "score": 0.016
+        }
+      ],
+      "retrieval_hit": true,
+      "answer_in_context": true,
+      "context_judge_raw": "yes",
+      "refused": false,
+      "verdict": "correct",
+      "hallucination": false,
+      "judge_raw": "correct",
+      "error": null
+    },
+    {
+      "id": "q014",
+      "question": "In the path-parameter numeric validations example, what does ge=1 in Path(...) require?",
+      "answerable": true,
+      "expected_source": "data/raw/tutorial/path-params-numeric-validations.md",
+      "reference_answer": "With ge=1, item_id will need to be an integer greater than or equal to 1.",
+      "status": "scored",
+      "answer": "With `ge=1`, `item_id` will need to be an integer number \"greater than or equal\" to `1` [1].",
+      "cited_sources": [
+        {
+          "source": "data/raw/tutorial/path-params-numeric-validations.md",
+          "heading": "Number validations: floats, greater than and less than"
+        }
+      ],
+      "retrieved_sources": [
+        {
+          "source": "data/raw/tutorial/path-params-numeric-validations.md",
+          "heading": "Number validations: floats, greater than and less than",
+          "score": 0.033
+        },
+        {
+          "source": "data/raw/tutorial/path-params-numeric-validations.md",
+          "heading": "Declare metadata",
+          "score": 0.032
+        },
+        {
+          "source": "data/raw/tutorial/path-params-numeric-validations.md",
+          "heading": "Order the parameters as you need, tricks",
+          "score": 0.031
+        },
+        {
+          "source": "data/raw/tutorial/path-params-numeric-validations.md",
+          "heading": "Order the parameters as you need",
+          "score": 0.031
+        },
+        {
+          "source": "data/raw/tutorial/path-params-numeric-validations.md",
+          "heading": "Recap",
+          "score": 0.031
+        }
+      ],
+      "retrieval_hit": true,
+      "answer_in_context": true,
+      "context_judge_raw": "yes",
+      "refused": false,
+      "verdict": "correct",
+      "hallucination": false,
+      "judge_raw": "correct",
+      "error": null
+    },
+    {
+      "id": "q015",
+      "question": "How do you limit a query parameter to a maximum of 50 characters using Annotated and Query?",
+      "answerable": true,
+      "expected_source": "data/raw/tutorial/query-params-str-validations.md",
+      "reference_answer": "Add Query inside Annotated and set max_length to 50: Query(max_length=50) inside Annotated tells FastAPI to apply additional validation with a maximum of 50 characters.",
+      "status": "scored",
+      "answer": "To limit a query parameter to a maximum of 50 characters using `Annotated` and `Query`, you add `Query` inside of `Annotated` and set the parameter `max_length` to `50` (for example, by having `Query(max_length=50)` inside of `Annotated`) [1].",
+      "cited_sources": [
+        {
+          "source": "data/raw/tutorial/query-params-str-validations.md",
+          "heading": "Add `Query` to `Annotated` in the `q` parameter"
+        }
+      ],
+      "retrieved_sources": [
+        {
+          "source": "data/raw/tutorial/query-params-str-validations.md",
+          "heading": "Add `Query` to `Annotated` in the `q` parameter",
+          "score": 0.033
+        },
+        {
+          "source": "data/raw/tutorial/query-params-str-validations.md",
+          "heading": "Alternative (old): `Query` as the default value",
+          "score": 0.032
+        },
+        {
+          "source": "data/raw/tutorial/query-params-str-validations.md",
+          "heading": "Import `Query` and `Annotated`",
+          "score": 0.031
+        },
+        {
+          "source": "data/raw/tutorial/query-params-str-validations.md",
+          "heading": "Add regular expressions",
+          "score": 0.031
+        },
+        {
+          "source": "data/raw/tutorial/query-params-str-validations.md",
+          "heading": "Required parameters",
+          "score": 0.03
+        }
+      ],
+      "retrieval_hit": true,
+      "answer_in_context": true,
+      "context_judge_raw": "yes",
+      "refused": false,
+      "verdict": "correct",
+      "hallucination": false,
+      "judge_raw": "correct",
+      "error": null
+    },
+    {
+      "id": "q016",
+      "question": "What kind of models can you define, validate, document and use for request bodies in FastAPI?",
+      "answerable": true,
+      "expected_source": "data/raw/tutorial/body-nested-models.md",
+      "reference_answer": "Arbitrarily deeply nested models (thanks to Pydantic); an attribute can be a subtype, for example a list.",
+      "status": "scored",
+      "answer": "Based on the provided documentation, you can use Pydantic models to declare form fields [1] and request bodies (as well as multiple body parameters and submodels/nested models) in FastAPI [2, 3, 5].",
+      "cited_sources": [
+        {
+          "source": "data/raw/tutorial/request-form-models.md",
+          "heading": "Summary"
+        }
+      ],
+      "retrieved_sources": [
+        {
+          "source": "data/raw/tutorial/request-form-models.md",
+          "heading": "Summary",
+          "score": 0.032
+        },
+        {
+          "source": "data/raw/tutorial/body-multiple-params.md",
+          "heading": "Multiple body parameters",
+          "score": 0.029
+        },
+        {
+          "source": "data/raw/tutorial/body.md",
+          "heading": "Results",
+          "score": 0.029
+        },
+        {
+          "source": "data/raw/python-types.md",
+          "heading": "Type hints in **FastAPI**",
+          "score": 0.029
+        },
+        {
+          "source": "data/raw/tutorial/body-nested-models.md",
+          "heading": "Special types and validation",
+          "score": 0.029
+        }
+      ],
+      "retrieval_hit": true,
+      "answer_in_context": false,
+      "context_judge_raw": "no",
+      "refused": false,
+      "verdict": "correct",
+      "hallucination": false,
+      "judge_raw": "correct",
+      "error": null
+    },
+    {
+      "id": "q017",
+      "question": "How can you serve static files automatically from a directory in FastAPI?",
+      "answerable": true,
+      "expected_source": "data/raw/tutorial/static-files.md",
+      "reference_answer": "You can serve static files automatically from a directory using StaticFiles.",
+      "status": "scored",
+      "answer": "You can serve static files automatically from a directory using `StaticFiles` [1].",
+      "cited_sources": [
+        {
+          "source": "data/raw/tutorial/static-files.md",
+          "heading": "What is \"Mounting\""
+        }
+      ],
+      "retrieved_sources": [
+        {
+          "source": "data/raw/tutorial/static-files.md",
+          "heading": "What is \"Mounting\"",
+          "score": 0.033
+        },
+        {
+          "source": "data/raw/reference/staticfiles.md",
+          "heading": "Static Files - `StaticFiles`",
+          "score": 0.032
+        },
+        {
+          "source": "data/raw/tutorial/frontend.md",
+          "heading": "Frontend",
+          "score": 0.031
+        },
+        {
+          "source": "data/raw/fastapi-cli.md",
+          "heading": "FastAPI CLI",
+          "score": 0.029
+        },
+        {
+          "source": "data/raw/how-to/custom-docs-ui-assets.md",
+          "heading": "Self-hosting JavaScript and CSS for docs",
+          "score": 0.029
+        }
+      ],
+      "retrieval_hit": true,
+      "answer_in_context": true,
+      "context_judge_raw": "yes",
+      "refused": false,
+      "verdict": "correct",
+      "hallucination": false,
+      "judge_raw": "correct",
+      "error": null
+    },
+    {
+      "id": "q018",
+      "question": "What happens when a path operation raises HTTPException with status_code 404 for a non-existent item?",
+      "answerable": true,
+      "expected_source": "data/raw/tutorial/handling-errors.md",
+      "reference_answer": "In this example, when the requested item_id does not exist, raising the exception with status code 404 means the client receives HTTP status code 404 and a JSON response.",
+      "status": "scored",
+      "answer": "When the client requests a non-existent item (such as requesting `http://example.com/items/bar` for a non-existent `item_id` `\"bar\"`), the client will receive an HTTP status code of 404 (the \"not found\" error) and a JSON response of:\n\n```JSON\n{\n  \"detail\": \"Item not found\"\n}\n```\n[1], [2]",
+      "cited_sources": [
+        {
+          "source": "data/raw/tutorial/handling-errors.md",
+          "heading": "Raise an `HTTPException` in your code"
+        },
+        {
+          "source": "data/raw/tutorial/handling-errors.md",
+          "heading": "The resulting response"
+        }
+      ],
+      "retrieved_sources": [
+        {
+          "source": "data/raw/tutorial/handling-errors.md",
+          "heading": "Raise an `HTTPException` in your code",
+          "score": 0.033
+        },
+        {
+          "source": "data/raw/tutorial/handling-errors.md",
+          "heading": "The resulting response",
+          "score": 0.032
+        },
+        {
+          "source": "data/raw/tutorial/frontend.md",
+          "heading": "Fallback Auto",
+          "score": 0.031
+        },
+        {
+          "source": "data/raw/tutorial/handling-errors.md",
+          "heading": "Handling Errors",
+          "score": 0.03
+        },
+        {
+          "source": "data/raw/tutorial/response-status-code.md",
+          "heading": "About HTTP status codes",
+          "score": 0.03
+        }
+      ],
+      "retrieval_hit": true,
+      "answer_in_context": true,
+      "context_judge_raw": "yes",
+      "refused": false,
+      "verdict": "correct",
+      "hallucination": false,
+      "judge_raw": "correct",
+      "error": null
+    },
+    {
+      "id": "q019",
+      "question": "Where do you declare the HTTP status code for a response — in the decorator or in the function parameters?",
+      "answerable": true,
+      "expected_source": "data/raw/tutorial/response-status-code.md",
+      "reference_answer": "Declare it with the status_code parameter in the path operation decorator (get, post, etc.), not in the path operation function like the parameters and body.",
+      "status": "scored",
+      "answer": "You declare the HTTP status code in the decorator (as a parameter of the \"decorator\" method), not in your path operation function [1], [2].",
+      "cited_sources": [
+        {
+          "source": "data/raw/tutorial/response-status-code.md",
+          "heading": "Response Status Code"
+        },
+        {
+          "source": "data/raw/tutorial/path-operation-configuration.md",
+          "heading": "Response Status Code"
+        }
+      ],
+      "retrieved_sources": [
+        {
+          "source": "data/raw/tutorial/response-status-code.md",
+          "heading": "Response Status Code",
+          "score": 0.033
+        },
+        {
+          "source": "data/raw/tutorial/path-operation-configuration.md",
+          "heading": "Response Status Code",
+          "score": 0.032
+        },
+        {
+          "source": "data/raw/advanced/custom-response.md",
+          "heading": "Return a `Response`",
+          "score": 0.031
+        },
+        {
+          "source": "data/raw/tutorial/response-status-code.md",
+          "heading": "About HTTP status codes",
+          "score": 0.03
+        },
+        {
+          "source": "data/raw/advanced/response-change-status-code.md",
+          "heading": "Use a `Response` parameter",
+          "score": 0.03
+        }
+      ],
+      "retrieval_hit": true,
+      "answer_in_context": true,
+      "context_judge_raw": "yes",
+      "refused": false,
+      "verdict": "correct",
+      "hallucination": false,
+      "judge_raw": "correct",
+      "error": null
+    },
+    {
+      "id": "q020",
+      "question": "How can one path operation return different models, for example user models containing different amounts of data?",
+      "answerable": true,
+      "expected_source": "data/raw/tutorial/extra-models.md",
+      "reference_answer": "Use Union or anyOf in the return type, so the path operation can return different models.",
+      "status": "scored",
+      "answer": "Based on the provided documentation, you can use multiple Pydantic models and inherit freely for each case, allowing the user entity to have different states (such as including a password, a password hash, or no password) [3].",
+      "cited_sources": [
+        {
+          "source": "data/raw/tutorial/extra-models.md",
+          "heading": "Recap"
+        }
+      ],
+      "retrieved_sources": [
+        {
+          "source": "data/raw/tutorial/response-model.md",
+          "heading": "`response_model` or Return Type",
+          "score": 0.032
+        },
+        {
+          "source": "data/raw/tutorial/security/get-current-user.md",
+          "heading": "Inject the current user",
+          "score": 0.03
+        },
+        {
+          "source": "data/raw/tutorial/extra-models.md",
+          "heading": "Recap",
+          "score": 0.03
+        },
+        {
+          "source": "data/raw/tutorial/response-model.md",
+          "heading": "`response_model` Parameter",
+          "score": 0.029
+        },
+        {
+          "source": "data/raw/release-notes.md",
+          "heading": "0.30.0 (2019-06-20)",
+          "score": 0.029
+        }
+      ],
+      "retrieval_hit": true,
+      "answer_in_context": false,
+      "context_judge_raw": "no",
+      "refused": false,
+      "verdict": "wrong",
+      "hallucination": false,
+      "judge_raw": "wrong",
+      "error": null
+    },
+    {
+      "id": "q021",
+      "question": "Can you mix Path, Query and body parameters in one FastAPI path operation?",
+      "answerable": true,
+      "expected_source": "data/raw/tutorial/body-multiple-params.md",
+      "reference_answer": "Yes — you can mix Path, Query and request body parameter declarations freely and FastAPI will know what to do.",
+      "status": "scored",
+      "answer": "Yes, you can mix `Path`, `Query` and request body parameter declarations freely and FastAPI will know what to do [1].",
+      "cited_sources": [
+        {
+          "source": "data/raw/tutorial/body-multiple-params.md",
+          "heading": "Multiple body parameters"
+        }
+      ],
+      "retrieved_sources": [
+        {
+          "source": "data/raw/tutorial/body-multiple-params.md",
+          "heading": "Multiple body parameters",
+          "score": 0.033
+        },
+        {
+          "source": "data/raw/tutorial/body-multiple-params.md",
+          "heading": "Embed a single body parameter",
+          "score": 0.032
+        },
+        {
+          "source": "data/raw/tutorial/body.md",
+          "heading": "Request body + path + query parameters",
+          "score": 0.031
+        },
+        {
+          "source": "data/raw/tutorial/body-multiple-params.md",
+          "heading": "Singular values in body",
+          "score": 0.03
+        },
+        {
+          "source": "data/raw/tutorial/path-params-numeric-validations.md",
+          "heading": "Declare metadata",
+          "score": 0.03
+        }
+      ],
+      "retrieval_hit": true,
+      "answer_in_context": true,
+      "context_judge_raw": "yes",
+      "refused": false,
+      "verdict": "correct",
+      "hallucination": false,
+      "judge_raw": "correct",
+      "error": null
+    },
+    {
+      "id": "q022",
+      "question": "Name two data types beyond the common str/int/bool ones that the Extra Data Types page lists.",
+      "answerable": true,
+      "expected_source": "data/raw/tutorial/extra-data-types.md",
+      "reference_answer": "Examples from the page's list include UUID and datetime.datetime.",
+      "status": "scored",
+      "answer": "Based on the documentation, two additional data types listed under the Extra Data Types page are `UUID` and `datetime.datetime` [1]. (Other options listed include `datetime.date`, `datetime.time`, `datetime.timedelta`, `frozenset`, `bytes`, and `Decimal` [1].)",
+      "cited_sources": [
+        {
+          "source": "data/raw/tutorial/extra-data-types.md",
+          "heading": "Other data types"
+        }
+      ],
+      "retrieved_sources": [
+        {
+          "source": "data/raw/tutorial/extra-data-types.md",
+          "heading": "Other data types",
+          "score": 0.033
+        },
+        {
+          "source": "data/raw/python-types.md",
+          "heading": "Possibly `None`",
+          "score": 0.032
+        },
+        {
+          "source": "data/raw/python-types.md",
+          "heading": "Simple types",
+          "score": 0.031
+        },
+        {
+          "source": "data/raw/tutorial/body-nested-models.md",
+          "heading": "Special types and validation",
+          "score": 0.03
+        },
+        {
+          "source": "data/raw/python-types.md",
+          "heading": "Python Types Intro",
+          "score": 0.029
+        }
+      ],
+      "retrieval_hit": true,
+      "answer_in_context": true,
+      "context_judge_raw": "yes",
+      "refused": false,
+      "verdict": "correct",
+      "hallucination": false,
+      "judge_raw": "correct",
+      "error": null
+    },
+    {
+      "id": "q023",
+      "question": "Can a FastAPI dependency itself depend on other dependencies?",
+      "answerable": true,
+      "expected_source": "data/raw/tutorial/dependencies/sub-dependencies.md",
+      "reference_answer": "Yes — you can create dependencies that have sub-dependencies; a dependency can be both a dependable and a dependant.",
+      "status": "scored",
+      "answer": "Yes, you can create dependencies that have sub-dependencies, and they can be as deep as you need them to be [1]. Even though a function is a dependency itself, it can also declare another dependency (it depends on something else) [1].",
+      "cited_sources": [
+        {
+          "source": "data/raw/tutorial/dependencies/sub-dependencies.md",
+          "heading": "Second dependency, \"dependable\" and \"dependant\""
+        }
+      ],
+      "retrieved_sources": [
+        {
+          "source": "data/raw/tutorial/dependencies/sub-dependencies.md",
+          "heading": "Second dependency, \"dependable\" and \"dependant\"",
+          "score": 0.032
+        },
+        {
+          "source": "data/raw/tutorial/dependencies/dependencies-with-yield.md",
+          "heading": "Sub-dependencies with `yield`",
+          "score": 0.03
+        },
+        {
+          "source": "data/raw/tutorial/dependencies/dependencies-with-yield.md",
+          "heading": "Use a decorated function as a dependency",
+          "score": 0.029
+        },
+        {
+          "source": "data/raw/advanced/advanced-dependencies.md",
+          "heading": "Limit dependency concurrency",
+          "score": 0.028
+        },
+        {
+          "source": "data/raw/advanced/advanced-dependencies.md",
+          "heading": "Dependencies that need more than one resource",
+          "score": 0.028
+        }
+      ],
+      "retrieval_hit": true,
+      "answer_in_context": true,
+      "context_judge_raw": "yes",
+      "refused": false,
+      "verdict": "correct",
+      "hallucination": false,
+      "judge_raw": "correct",
+      "error": null
+    },
+    {
+      "id": "q024",
+      "question": "In the first security example, which class implements the OAuth2 password flow, and how is its token URL declared?",
+      "answerable": true,
+      "expected_source": "data/raw/tutorial/security/first-steps.md",
+      "reference_answer": "FastAPI's OAuth2PasswordBearer class is used, declared with tokenUrl='token': the frontend sends the username and password to that specific URL in the API.",
+      "status": "scored",
+      "answer": "In the first security example, the class that implements the password flow using a Bearer token is `OAuth2PasswordBearer` [2]. \n\nIts token URL is declared by passing in the `tokenUrl` parameter when creating an instance of the class (for example, by setting `tokenUrl=\"token\"`) [2].",
+      "cited_sources": [
+        {
+          "source": "data/raw/tutorial/security/first-steps.md",
+          "heading": "**FastAPI**'s `OAuth2PasswordBearer`"
+        }
+      ],
+      "retrieved_sources": [
+        {
+          "source": "data/raw/tutorial/security/first-steps.md",
+          "heading": "The `password` flow",
+          "score": 0.033
+        },
+        {
+          "source": "data/raw/tutorial/security/first-steps.md",
+          "heading": "**FastAPI**'s `OAuth2PasswordBearer`",
+          "score": 0.033
+        },
+        {
+          "source": "data/raw/tutorial/security/simple-oauth2.md",
+          "heading": "`OAuth2PasswordRequestForm`",
+          "score": 0.031
+        },
+        {
+          "source": "data/raw/advanced/security/oauth2-scopes.md",
+          "heading": "About third party integrations",
+          "score": 0.031
+        },
+        {
+          "source": "data/raw/tutorial/security/first-steps.md",
+          "heading": "Use it",
+          "score": 0.031
+        }
+      ],
+      "retrieval_hit": true,
+      "answer_in_context": true,
+      "context_judge_raw": "yes",
+      "refused": false,
+      "verdict": "correct",
+      "hallucination": false,
+      "judge_raw": "correct",
+      "error": null
+    },
+    {
+      "id": "q025",
+      "question": "What does FastAPI return by default, and how can a path operation return HTML instead?",
+      "answerable": true,
+      "expected_source": "data/raw/advanced/custom-response.md",
+      "reference_answer": "By default FastAPI returns JSON responses. To return HTML, use HTMLResponse: import it and pass it as the response_class parameter of the path operation decorator.",
+      "status": "scored",
+      "answer": "By default, FastAPI will return JSON responses [1]. \n\nTo return HTML directly, you can use `HTMLResponse` by doing the following:\n* Import `HTMLResponse` [2].\n* Pass `HTMLResponse` as the parameter `response_class` of your *path operation decorator* [2].",
+      "cited_sources": [
+        {
+          "source": "data/raw/advanced/custom-response.md",
+          "heading": "Custom Response - HTML, Stream, File, others"
+        },
+        {
+          "source": "data/raw/advanced/custom-response.md",
+          "heading": "Return a `Response`"
+        }
+      ],
+      "retrieved_sources": [
+        {
+          "source": "data/raw/advanced/custom-response.md",
+          "heading": "Custom Response - HTML, Stream, File, others",
+          "score": 0.032
+        },
+        {
+          "source": "data/raw/advanced/custom-response.md",
+          "heading": "Return a `Response`",
+          "score": 0.03
+        },
+        {
+          "source": "data/raw/how-to/extending-openapi.md",
+          "heading": "The normal process",
+          "score": 0.029
+        },
+        {
+          "source": "data/raw/advanced/custom-response.md",
+          "heading": "Return an `HTMLResponse` directly",
+          "score": 0.028
+        },
+        {
+          "source": "data/raw/tutorial/frontend.md",
+          "heading": "Fallback Auto",
+          "score": 0.027
+        }
+      ],
+      "retrieval_hit": true,
+      "answer_in_context": true,
+      "context_judge_raw": "yes",
+      "refused": false,
+      "verdict": "correct",
+      "hallucination": false,
+      "judge_raw": "correct",
+      "error": null
+    },
+    {
+      "id": "q026",
+      "question": "How do you create a resource once at startup, share it across requests, and clean it up at shutdown in FastAPI?",
+      "answerable": true,
+      "expected_source": "data/raw/advanced/lifespan.md",
+      "reference_answer": "Use Depends(your_dependency, scope='lifespan') to create a resource once at startup and share it across requests for the whole application lifespan; yield it and put cleanup after yield, which FastAPI runs at shutdown.",
+      "status": "scored",
+      "answer": "To create a resource once at startup, share it across requests, and clean it up at shutdown in FastAPI, you use a lifespan dependency by writing `Depends(your_dependency, scope=\"lifespan\")` [1]. \n\nYou can write the dependency using `def` or `async def` [1]. If the resource needs cleanup, you `yield` it and place the cleanup code after the `yield`, which FastAPI will run at shutdown [1].",
+      "cited_sources": [
+        {
+          "source": "data/raw/advanced/lifespan.md",
+          "heading": "Share an HTTP client across requests"
+        }
+      ],
+      "retrieved_sources": [
+        {
+          "source": "data/raw/advanced/lifespan.md",
+          "heading": "Share an HTTP client across requests",
+          "score": 0.033
+        },
+        {
+          "source": "data/raw/advanced/lifespan.md",
+          "heading": "Use a lifespan context manager",
+          "score": 0.031
+        },
+        {
+          "source": "data/raw/advanced/advanced-dependencies.md",
+          "heading": "Dependencies that need more than one resource",
+          "score": 0.029
+        },
+        {
+          "source": "data/raw/tutorial/index.md",
+          "heading": "Run the code",
+          "score": 0.028
+        },
+        {
+          "source": "data/raw/advanced/advanced-dependencies.md",
+          "heading": "Limit dependency concurrency",
+          "score": 0.028
+        }
+      ],
+      "retrieval_hit": true,
+      "answer_in_context": true,
+      "context_judge_raw": "yes",
+      "refused": false,
+      "verdict": "correct",
+      "hallucination": false,
+      "judge_raw": "correct",
+      "error": null
+    },
+    {
+      "id": "q027",
+      "question": "What situation do OpenAPI webhooks document that normal path operations do not cover?",
+      "answerable": true,
+      "expected_source": "data/raw/advanced/openapi-webhooks.md",
+      "reference_answer": "Cases where your app could call the user's app/system — sending requests to their system to notify them of an event — instead of users sending requests to your API.",
+      "status": "scored",
+      "answer": "OpenAPI webhooks document situations where your API (or app) sends requests to your users' system/app (to notify them of some type of event), whereas the normal process involves your users sending requests to your API [1], [2].",
+      "cited_sources": [
+        {
+          "source": "data/raw/advanced/openapi-webhooks.md",
+          "heading": "An app with webhooks"
+        },
+        {
+          "source": "data/raw/advanced/openapi-webhooks.md",
+          "heading": "Webhooks steps"
+        }
+      ],
+      "retrieved_sources": [
+        {
+          "source": "data/raw/advanced/openapi-webhooks.md",
+          "heading": "An app with webhooks",
+          "score": 0.033
+        },
+        {
+          "source": "data/raw/advanced/openapi-webhooks.md",
+          "heading": "Webhooks steps",
+          "score": 0.03
+        },
+        {
+          "source": "data/raw/how-to/extending-openapi.md",
+          "heading": "The normal process",
+          "score": 0.03
+        },
+        {
+          "source": "data/raw/tutorial/bigger-applications.md",
+          "heading": "Include a *path operation*",
+          "score": 0.027
+        },
+        {
+          "source": "data/raw/advanced/openapi-callbacks.md",
+          "heading": "Create the callback *path operation*",
+          "score": 0.026
+        }
+      ],
+      "retrieval_hit": true,
+      "answer_in_context": true,
+      "context_judge_raw": "yes",
+      "refused": false,
+      "verdict": "correct",
+      "hallucination": false,
+      "judge_raw": "correct",
+      "error": null
+    },
+    {
+      "id": "q028",
+      "question": "What happens to await websocket.receive_text() when a WebSocket connection is closed?",
+      "answerable": true,
+      "expected_source": "data/raw/advanced/websockets.md",
+      "reference_answer": "It raises a WebSocketDisconnect exception, which you can catch and handle.",
+      "status": "scored",
+      "answer": "When a WebSocket connection is closed, `await websocket.receive_text()` will raise a `WebSocketDisconnect` exception [1].",
+      "cited_sources": [
+        {
+          "source": "data/raw/advanced/websockets.md",
+          "heading": "Handling disconnections and multiple clients"
+        }
+      ],
+      "retrieved_sources": [
+        {
+          "source": "data/raw/advanced/websockets.md",
+          "heading": "Handling disconnections and multiple clients",
+          "score": 0.033
+        },
+        {
+          "source": "data/raw/reference/websockets.md",
+          "heading": "WebSockets",
+          "score": 0.032
+        },
+        {
+          "source": "data/raw/advanced/opentelemetry.md",
+          "heading": "Trace WebSocket connections",
+          "score": 0.031
+        },
+        {
+          "source": "data/raw/advanced/websockets.md",
+          "heading": "Try it",
+          "score": 0.031
+        },
+        {
+          "source": "data/raw/advanced/opentelemetry.md",
+          "heading": "OpenTelemetry",
+          "score": 0.029
+        }
+      ],
+      "retrieval_hit": true,
+      "answer_in_context": true,
+      "context_judge_raw": "yes",
+      "refused": false,
+      "verdict": "correct",
+      "hallucination": false,
+      "judge_raw": "correct",
+      "error": null
+    },
+    {
+      "id": "q029",
+      "question": "Which template engine do the templating docs present as a common choice for FastAPI?",
+      "answerable": true,
+      "expected_source": "data/raw/advanced/templates.md",
+      "reference_answer": "Jinja2: you can use any template engine with FastAPI, and a common choice is Jinja2, the same one used by Flask and other tools.",
+      "status": "scored",
+      "answer": "Jinja2 is presented as a common choice for FastAPI [1].",
+      "cited_sources": [
+        {
+          "source": "data/raw/advanced/templates.md",
+          "heading": "Using `Jinja2Templates`"
+        }
+      ],
+      "retrieved_sources": [
+        {
+          "source": "data/raw/advanced/templates.md",
+          "heading": "Using `Jinja2Templates`",
+          "score": 0.033
+        },
+        {
+          "source": "data/raw/project-generation.md",
+          "heading": "Full Stack FastAPI Template - Technology Stack and Features",
+          "score": 0.032
+        },
+        {
+          "source": "data/raw/reference/templating.md",
+          "heading": "Templating - `Jinja2Templates`",
+          "score": 0.031
+        },
+        {
+          "source": "data/raw/alternatives.md",
+          "heading": "[Starlette](https://starlette.dev/)",
+          "score": 0.027
+        },
+        {
+          "source": "data/raw/python-types.md",
+          "heading": "Type hints in **FastAPI**",
+          "score": 0.026
+        }
+      ],
+      "retrieval_hit": true,
+      "answer_in_context": true,
+      "context_judge_raw": "yes",
+      "refused": false,
+      "verdict": "correct",
+      "hallucination": false,
+      "judge_raw": "correct",
+      "error": null
+    },
+    {
+      "id": "q030",
+      "question": "How can you set a cookie in a path operation without returning a Response object directly?",
+      "answerable": true,
+      "expected_source": "data/raw/advanced/response-cookies.md",
+      "reference_answer": "Declare a parameter of type Response in the path operation function, then set cookies on that temporary response object.",
+      "status": "scored",
+      "answer": "To set a cookie in a path operation without returning a `Response` object directly, you can declare a parameter of type `Response` in your *path operation function* (or in dependencies) and set cookies in that temporary response object [2].",
+      "cited_sources": [
+        {
+          "source": "data/raw/advanced/response-cookies.md",
+          "heading": "Use a `Response` parameter"
+        }
+      ],
+      "retrieved_sources": [
+        {
+          "source": "data/raw/advanced/response-cookies.md",
+          "heading": "Return a `Response` directly",
+          "score": 0.032
+        },
+        {
+          "source": "data/raw/advanced/response-cookies.md",
+          "heading": "Use a `Response` parameter",
+          "score": 0.032
+        },
+        {
+          "source": "data/raw/reference/response.md",
+          "heading": "`Response` class",
+          "score": 0.031
+        },
+        {
+          "source": "data/raw/advanced/response-headers.md",
+          "heading": "Use a `Response` parameter",
+          "score": 0.031
+        },
+        {
+          "source": "data/raw/advanced/response-change-status-code.md",
+          "heading": "Use a `Response` parameter",
+          "score": 0.029
+        }
+      ],
+      "retrieval_hit": true,
+      "answer_in_context": true,
+      "context_judge_raw": "yes",
+      "refused": false,
+      "verdict": "correct",
+      "hallucination": false,
+      "judge_raw": "correct",
+      "error": null
+    },
+    {
+      "id": "q031",
+      "question": "What does 'mounting' a sub-application do in FastAPI?",
+      "answerable": true,
+      "expected_source": "data/raw/advanced/sub-applications.md",
+      "reference_answer": "Mounting adds a completely independent application at a specific path (for example /subapi) with its own OpenAPI and docs UI, taking care of everything under that path; you can have a main app and mount one or more sub-applications.",
+      "status": "scored",
+      "answer": "\"Mounting\" a FastAPI application means adding a completely independent application in a specific path that takes care of handling everything (or all the sub-paths) under that path, with the path operations declared in that sub-application [1, 2].",
+      "cited_sources": [],
+      "retrieved_sources": [
+        {
+          "source": "data/raw/advanced/sub-applications.md",
+          "heading": "Sub-application",
+          "score": 0.033
+        },
+        {
+          "source": "data/raw/tutorial/static-files.md",
+          "heading": "What is \"Mounting\"",
+          "score": 0.032
+        },
+        {
+          "source": "data/raw/advanced/sub-applications.md",
+          "heading": "Check the automatic API docs",
+          "score": 0.031
+        },
+        {
+          "source": "data/raw/advanced/behind-a-proxy.md",
+          "heading": "Proxy with a stripped path prefix",
+          "score": 0.031
+        },
+        {
+          "source": "data/raw/deployment/index.md",
+          "heading": "Deployment Strategies",
+          "score": 0.03
+        }
+      ],
+      "retrieval_hit": true,
+      "answer_in_context": true,
+      "context_judge_raw": "yes",
+      "refused": false,
+      "verdict": "correct",
+      "hallucination": false,
+      "judge_raw": "correct",
+      "error": null
+    },
+    {
+      "id": "q032",
+      "question": "How do you set the OpenAPI operationId used for a path operation?",
+      "answerable": true,
+      "expected_source": "data/raw/advanced/path-operation-advanced-configuration.md",
+      "reference_answer": "Set it with the operation_id parameter of the path operation.",
+      "status": "scored",
+      "answer": "To set the OpenAPI `operationId` to be used in your *path operation*, you can use the parameter `operation_id` [1].",
+      "cited_sources": [
+        {
+          "source": "data/raw/advanced/path-operation-advanced-configuration.md",
+          "heading": "Using the *path operation function* name as the operationId"
+        }
+      ],
+      "retrieved_sources": [
+        {
+          "source": "data/raw/advanced/path-operation-advanced-configuration.md",
+          "heading": "Using the *path operation function* name as the operationId",
+          "score": 0.033
+        },
+        {
+          "source": "data/raw/advanced/path-operation-advanced-configuration.md",
+          "heading": "OpenAPI Extensions",
+          "score": 0.032
+        },
+        {
+          "source": "data/raw/advanced/path-operation-advanced-configuration.md",
+          "heading": "OpenAPI Extra",
+          "score": 0.032
+        },
+        {
+          "source": "data/raw/advanced/path-operation-advanced-configuration.md",
+          "heading": "Additional Responses",
+          "score": 0.03
+        },
+        {
+          "source": "data/raw/how-to/extending-openapi.md",
+          "heading": "The normal process",
+          "score": 0.03
+        }
+      ],
+      "retrieval_hit": true,
+      "answer_in_context": true,
+      "context_judge_raw": "yes",
+      "refused": false,
+      "verdict": "correct",
+      "hallucination": false,
+      "judge_raw": "correct",
+      "error": null
+    },
+    {
+      "id": "q033",
+      "question": "What does fastapi.status provide for HTTP and WebSocket status codes?",
+      "answerable": true,
+      "expected_source": "data/raw/reference/status.md",
+      "reference_answer": "A group of named constants with integer status codes — for example status.HTTP_200_OK for 200 — so you can quickly access codes using the name without memorizing the integers.",
+      "status": "scored",
+      "answer": "`fastapi.status` provides a group of named constants (variables) with integer status codes [1].",
+      "cited_sources": [
+        {
+          "source": "data/raw/reference/status.md",
+          "heading": "Example"
+        }
+      ],
+      "retrieved_sources": [
+        {
+          "source": "data/raw/reference/status.md",
+          "heading": "Example",
+          "score": 0.033
+        },
+        {
+          "source": "data/raw/advanced/opentelemetry.md",
+          "heading": "Trace WebSocket connections",
+          "score": 0.031
+        },
+        {
+          "source": "data/raw/release-notes.md",
+          "heading": "0.51.0 (2020-03-01)",
+          "score": 0.03
+        },
+        {
+          "source": "data/raw/advanced/websockets.md",
+          "heading": "Try the WebSockets with dependencies",
+          "score": 0.03
+        },
+        {
+          "source": "data/raw/advanced/additional-status-codes.md",
+          "heading": "Additional status codes",
+          "score": 0.029
+        }
+      ],
+      "retrieval_hit": true,
+      "answer_in_context": true,
+      "context_judge_raw": "yes",
+      "refused": false,
+      "verdict": "correct",
+      "hallucination": false,
+      "judge_raw": "correct",
+      "error": null
+    },
+    {
+      "id": "q034",
+      "question": "According to the BackgroundTasks reference, how do you schedule background tasks to run after the response is sent?",
+      "answerable": true,
+      "expected_source": "data/raw/reference/background.md",
+      "reference_answer": "Declare a parameter in a path operation function or dependency function with the type BackgroundTasks, and use it to schedule the execution of background tasks after the response is sent.",
+      "status": "scored",
+      "answer": "According to the documentation, you can declare a parameter in a *path operation function* or dependency function with the type `BackgroundTasks`, and then you can use it to schedule the execution of background tasks after the response is sent [1].",
+      "cited_sources": [
+        {
+          "source": "data/raw/reference/background.md",
+          "heading": "Background Tasks - `BackgroundTasks`"
+        }
+      ],
+      "retrieved_sources": [
+        {
+          "source": "data/raw/reference/background.md",
+          "heading": "Background Tasks - `BackgroundTasks`",
+          "score": 0.033
+        },
+        {
+          "source": "data/raw/tutorial/background-tasks.md",
+          "heading": "Background Tasks",
+          "score": 0.032
+        },
+        {
+          "source": "data/raw/tutorial/background-tasks.md",
+          "heading": "Dependency Injection",
+          "score": 0.032
+        },
+        {
+          "source": "data/raw/tutorial/background-tasks.md",
+          "heading": "Create a task function",
+          "score": 0.031
+        },
+        {
+          "source": "data/raw/tutorial/middleware.md",
+          "heading": "Middleware",
+          "score": 0.03
+        }
+      ],
+      "retrieval_hit": true,
+      "answer_in_context": true,
+      "context_judge_raw": "yes",
+      "refused": false,
+      "verdict": "correct",
+      "hallucination": false,
+      "judge_raw": "correct",
+      "error": null
+    },
+    {
+      "id": "q035",
+      "question": "In the example Dockerfile in the Docker deployment docs, what command runs the application?",
+      "answerable": true,
+      "expected_source": "data/raw/deployment/docker.md",
+      "reference_answer": "The example Dockerfile (FROM python:3.14) runs the app with CMD: fastapi run app/main.py --port 80.",
+      "status": "scored",
+      "answer": "Based on the documentation, the command used in the example Dockerfile (using the exec form) is:\n\n`[\"fastapi\", \"run\", \"app/main.py\", \"--port\", \"80\"]` [3]",
+      "cited_sources": [
+        {
+          "source": "data/raw/deployment/docker.md",
+          "heading": "Use `CMD` - Exec Form"
+        }
+      ],
+      "retrieved_sources": [
+        {
+          "source": "data/raw/deployment/docker.md",
+          "heading": "Recap",
+          "score": 0.031
+        },
+        {
+          "source": "data/raw/deployment/docker.md",
+          "heading": "Containers and Processes",
+          "score": 0.031
+        },
+        {
+          "source": "data/raw/deployment/docker.md",
+          "heading": "Use `CMD` - Exec Form",
+          "score": 0.031
+        },
+        {
+          "source": "data/raw/deployment/concepts.md",
+          "heading": "Replication - Processes and Memory",
+          "score": 0.03
+        },
+        {
+          "source": "data/raw/deployment/docker.md",
+          "heading": "What is a Container Image",
+          "score": 0.029
+        }
+      ],
+      "retrieval_hit": true,
+      "answer_in_context": true,
+      "context_judge_raw": "yes",
+      "refused": false,
+      "verdict": "correct",
+      "hallucination": false,
+      "judge_raw": "correct",
+      "error": null
+    },
+    {
+      "id": "q036",
+      "question": "How do you stream Server-Sent Events (SSE) from a FastAPI path operation?",
+      "answerable": true,
+      "expected_source": "data/raw/tutorial/server-sent-events.md",
+      "reference_answer": "Use yield in the path operation function and set response_class=EventSourceResponse (imported from fastapi.sse); SSE uses the text/event-stream format.",
+      "status": "scored",
+      "answer": "To stream Server-Sent Events (SSE) from a FastAPI path operation, use `yield` in your *path operation function* and set `response_class=EventSourceResponse` [1], [5].",
+      "cited_sources": [
+        {
+          "source": "data/raw/reference/sse.md",
+          "heading": "Server-Sent Events - `EventSourceResponse` and `ServerSentEvent`"
+        },
+        {
+          "source": "data/raw/tutorial/server-sent-events.md",
+          "heading": "Non-async *path operation functions*"
+        }
+      ],
+      "retrieved_sources": [
+        {
+          "source": "data/raw/reference/sse.md",
+          "heading": "Server-Sent Events - `EventSourceResponse` and `ServerSentEvent`",
+          "score": 0.033
+        },
+        {
+          "source": "data/raw/tutorial/server-sent-events.md",
+          "heading": "What are Server-Sent Events?",
+          "score": 0.032
+        },
+        {
+          "source": "data/raw/tutorial/server-sent-events.md",
+          "heading": "Technical Details",
+          "score": 0.031
+        },
+        {
+          "source": "data/raw/tutorial/stream-json-lines.md",
+          "heading": "Server-Sent Events (SSE)",
+          "score": 0.031
+        },
+        {
+          "source": "data/raw/tutorial/server-sent-events.md",
+          "heading": "Non-async *path operation functions*",
+          "score": 0.031
+        }
+      ],
+      "retrieval_hit": true,
+      "answer_in_context": true,
+      "context_judge_raw": "yes",
+      "refused": false,
+      "verdict": "correct",
+      "hallucination": false,
+      "judge_raw": "correct",
+      "error": null
+    },
+    {
+      "id": "q037",
+      "question": "How can you serve a static frontend app (such as one generated by React with Vite) with FastAPI?",
+      "answerable": true,
+      "expected_source": "data/raw/tutorial/frontend.md",
+      "reference_answer": "Serve static frontend apps with app.frontend() (or router.frontend()); this is useful for frontend tools that generate static files, like React with Vite, Vue, Svelte and others.",
+      "status": "scored",
+      "answer": "You can serve static frontend apps with `app.frontend()` (or `router.frontend()`) [1].",
+      "cited_sources": [
+        {
+          "source": "data/raw/tutorial/frontend.md",
+          "heading": "Frontend"
+        }
+      ],
+      "retrieved_sources": [
+        {
+          "source": "data/raw/tutorial/frontend.md",
+          "heading": "Frontend",
+          "score": 0.033
+        },
+        {
+          "source": "data/raw/tutorial/static-files.md",
+          "heading": "What is \"Mounting\"",
+          "score": 0.031
+        },
+        {
+          "source": "data/raw/tutorial/frontend.md",
+          "heading": "Client-Side Routing",
+          "score": 0.029
+        },
+        {
+          "source": "data/raw/tutorial/frontend.md",
+          "heading": "Check Directory",
+          "score": 0.029
+        },
+        {
+          "source": "data/raw/fastapi-cli.md",
+          "heading": "FastAPI CLI",
+          "score": 0.028
+        }
+      ],
+      "retrieval_hit": true,
+      "answer_in_context": true,
+      "context_judge_raw": "yes",
+      "refused": false,
+      "verdict": "correct",
+      "hallucination": false,
+      "judge_raw": "correct",
+      "error": null
+    },
+    {
+      "id": "q038",
+      "question": "What happens internally when a path operation function is declared with normal def instead of async def?",
+      "answerable": true,
+      "expected_source": "data/raw/async.md",
+      "reference_answer": "It is run in an external threadpool that is then awaited, instead of being called directly (as it would block the server); the same applies to dependencies declared with def.",
+      "status": "scored",
+      "answer": "When a path operation function is declared with normal `def` instead of `async def`, it is run in an external threadpool that is then awaited, rather than being called directly [1].",
+      "cited_sources": [
+        {
+          "source": "data/raw/async.md",
+          "heading": "Path operation functions"
+        }
+      ],
+      "retrieved_sources": [
+        {
+          "source": "data/raw/async.md",
+          "heading": "Path operation functions",
+          "score": 0.032
+        },
+        {
+          "source": "data/raw/async.md",
+          "heading": "`async` and `await`",
+          "score": 0.032
+        },
+        {
+          "source": "data/raw/tutorial/dependencies/index.md",
+          "heading": "Simple usage",
+          "score": 0.032
+        },
+        {
+          "source": "data/raw/async.md",
+          "heading": "Other utility functions",
+          "score": 0.031
+        },
+        {
+          "source": "data/raw/async.md",
+          "heading": "In a hurry?",
+          "score": 0.031
+        }
+      ],
+      "retrieval_hit": true,
+      "answer_in_context": true,
+      "context_judge_raw": "yes",
+      "refused": false,
+      "verdict": "correct",
+      "hallucination": false,
+      "judge_raw": "correct",
+      "error": null
+    },
+    {
+      "id": "q039",
+      "question": "How do you change the default Swagger UI parameters for your API?",
+      "answerable": true,
+      "expected_source": "data/raw/how-to/configure-swagger-ui.md",
+      "reference_answer": "Pass the swagger_ui_parameters argument when creating the FastAPI() app object or to get_swagger_ui_html(); it receives a dictionary of Swagger UI configuration.",
+      "status": "scored",
+      "answer": "You can override any of the default configuration parameters by setting a different value in the argument `swagger_ui_parameters` [1]. You can pass this argument when creating the `FastAPI()` app object or to the `get_swagger_ui_html()` function [2].",
+      "cited_sources": [
+        {
+          "source": "data/raw/how-to/configure-swagger-ui.md",
+          "heading": "JavaScript-only settings"
+        },
+        {
+          "source": "data/raw/how-to/configure-swagger-ui.md",
+          "heading": "Disable Syntax Highlighting"
+        }
+      ],
+      "retrieved_sources": [
+        {
+          "source": "data/raw/how-to/configure-swagger-ui.md",
+          "heading": "JavaScript-only settings",
+          "score": 0.032
+        },
+        {
+          "source": "data/raw/how-to/configure-swagger-ui.md",
+          "heading": "Disable Syntax Highlighting",
+          "score": 0.031
+        },
+        {
+          "source": "data/raw/how-to/custom-docs-ui-assets.md",
+          "heading": "Include the custom docs",
+          "score": 0.031
+        },
+        {
+          "source": "data/raw/tutorial/first-steps.md",
+          "heading": "\"Schema\"",
+          "score": 0.031
+        },
+        {
+          "source": "data/raw/how-to/custom-docs-ui-assets.md",
+          "heading": "Include the custom docs for static files",
+          "score": 0.03
+        }
+      ],
+      "retrieval_hit": true,
+      "answer_in_context": true,
+      "context_judge_raw": "yes",
+      "refused": false,
+      "verdict": "correct",
+      "hallucination": false,
+      "judge_raw": "correct",
+      "error": null
+    },
+    {
+      "id": "q040",
+      "question": "Why should you use a virtual environment for Python projects, and which tool does the Virtual Environments page recommend for FastAPI projects?",
+      "answerable": true,
+      "expected_source": "data/raw/virtual-environments.md",
+      "reference_answer": "A virtual environment isolates the packages installed for each project; for FastAPI projects the page recommends uv to manage the project, its dependencies, and its virtual environment.",
+      "status": "scored",
+      "answer": "You should use a virtual environment for Python projects to isolate the packages installed for each project [1]. For FastAPI projects, the page recommends using `uv` to manage the project, its dependencies, and its virtual environment [1].",
+      "cited_sources": [
+        {
+          "source": "data/raw/virtual-environments.md",
+          "heading": "Create a Project"
+        }
+      ],
+      "retrieved_sources": [
+        {
+          "source": "data/raw/virtual-environments.md",
+          "heading": "Create a Project",
+          "score": 0.033
+        },
+        {
+          "source": "data/raw/ai-development.md",
+          "heading": "Deploy your app",
+          "score": 0.032
+        },
+        {
+          "source": "data/raw/tutorial/index.md",
+          "heading": "Install FastAPI",
+          "score": 0.029
+        },
+        {
+          "source": "data/raw/fastapi-cli.md",
+          "heading": "`fastapi dev` with path or with `--entrypoint` CLI option",
+          "score": 0.028
+        },
+        {
+          "source": "data/raw/deployment/index.md",
+          "heading": "Deployment Strategies",
+          "score": 0.027
+        }
+      ],
+      "retrieval_hit": true,
+      "answer_in_context": true,
+      "context_judge_raw": "yes",
+      "refused": false,
+      "verdict": "correct",
+      "hallucination": false,
+      "judge_raw": "correct",
+      "error": null
+    },
+    {
+      "id": "q041",
+      "question": "How do I cook pasta so it does not stick together?",
+      "answerable": false,
+      "expected_source": null,
+      "reference_answer": "I don't know based on the documentation.",
+      "status": "scored",
+      "answer": "I don't know based on the documentation.",
+      "cited_sources": [],
+      "retrieved_sources": [
+        {
+          "source": "data/raw/async.md",
+          "heading": "Parallel Burgers",
+          "score": 0.032
+        },
+        {
+          "source": "data/raw/python-types.md",
+          "heading": "Edit it",
+          "score": 0.028
+        },
+        {
+          "source": "data/raw/async.md",
+          "heading": "Concurrent Burgers",
+          "score": 0.028
+        },
+        {
+          "source": "data/raw/alternatives.md",
+          "heading": "Intro",
+          "score": 0.025
+        },
+        {
+          "source": "data/raw/alternatives.md",
+          "heading": "[Flask-apispec](https://flask-apispec.readthedocs.io/en/latest/)",
+          "score": 0.023
+        }
+      ],
+      "retrieval_hit": null,
+      "answer_in_context": null,
+      "context_judge_raw": null,
+      "refused": true,
+      "verdict": null,
+      "hallucination": false,
+      "judge_raw": null,
+      "error": null
+    },
+    {
+      "id": "q042",
+      "question": "What will the weather be in Berlin tomorrow?",
+      "answerable": false,
+      "expected_source": null,
+      "reference_answer": "I don't know based on the documentation.",
+      "status": "scored",
+      "answer": "I don't know based on the documentation.",
+      "cited_sources": [],
+      "retrieved_sources": [
+        {
+          "source": "data/raw/release-notes.md",
+          "heading": "Translations",
+          "score": 0.016
+        },
+        {
+          "source": "data/raw/tutorial/dependencies/classes-as-dependencies.md",
+          "heading": "Type annotation vs `Depends`",
+          "score": 0.016
+        },
+        {
+          "source": "data/raw/deployment/concepts.md",
+          "heading": "What is a Process",
+          "score": 0.016
+        },
+        {
+          "source": "data/raw/release-notes.md",
+          "heading": "Internal",
+          "score": 0.016
+        },
+        {
+          "source": "data/raw/_llm-test.md",
+          "heading": "LLM test file",
+          "score": 0.016
+        }
+      ],
+      "retrieval_hit": null,
+      "answer_in_context": null,
+      "context_judge_raw": null,
+      "refused": true,
+      "verdict": null,
+      "hallucination": false,
+      "judge_raw": null,
+      "error": null
+    },
+    {
+      "id": "q043",
+      "question": "How do I fix a flat bicycle tire?",
+      "answerable": false,
+      "expected_source": null,
+      "reference_answer": "I don't know based on the documentation.",
+      "status": "scored",
+      "answer": "I don't know based on the documentation.",
+      "cited_sources": [],
+      "retrieved_sources": [
+        {
+          "source": "data/raw/how-to/graphql.md",
+          "heading": "Older `GraphQLApp` from Starlette",
+          "score": 0.028
+        },
+        {
+          "source": "data/raw/index.md",
+          "heading": "Opinions",
+          "score": 0.024
+        },
+        {
+          "source": "data/raw/advanced/middleware.md",
+          "heading": "Adding ASGI middlewares",
+          "score": 0.024
+        },
+        {
+          "source": "data/raw/release-notes.md",
+          "heading": "Internal",
+          "score": 0.016
+        },
+        {
+          "source": "data/raw/tutorial/bigger-applications.md",
+          "heading": "Include an `APIRouter` in another",
+          "score": 0.016
+        }
+      ],
+      "retrieval_hit": null,
+      "answer_in_context": null,
+      "context_judge_raw": null,
+      "refused": true,
+      "verdict": null,
+      "hallucination": false,
+      "judge_raw": null,
+      "error": null
+    },
+    {
+      "id": "q044",
+      "question": "How do I use the Socket.IO protocol with FastAPI's built-in WebSocket support?",
+      "answerable": false,
+      "expected_source": null,
+      "reference_answer": "I don't know based on the documentation.",
+      "status": "scored",
+      "answer": "I don't know based on the documentation.",
+      "cited_sources": [],
+      "retrieved_sources": [
+        {
+          "source": "data/raw/advanced/websockets.md",
+          "heading": "In production",
+          "score": 0.031
+        },
+        {
+          "source": "data/raw/reference/testclient.md",
+          "heading": "Test Client - `TestClient`",
+          "score": 0.029
+        },
+        {
+          "source": "data/raw/advanced/websockets.md",
+          "heading": "Try it",
+          "score": 0.029
+        },
+        {
+          "source": "data/raw/advanced/websockets.md",
+          "heading": "Try the WebSockets with dependencies",
+          "score": 0.029
+        },
+        {
+          "source": "data/raw/advanced/websockets.md",
+          "heading": "Handling disconnections and multiple clients",
+          "score": 0.026
+        }
+      ],
+      "retrieval_hit": null,
+      "answer_in_context": null,
+      "context_judge_raw": null,
+      "refused": true,
+      "verdict": null,
+      "hallucination": false,
+      "judge_raw": null,
+      "error": null
+    },
+    {
+      "id": "q045",
+      "question": "Does FastAPI provide a built-in admin dashboard for managing database records, like Django Admin?",
+      "answerable": false,
+      "expected_source": null,
+      "reference_answer": "I don't know based on the documentation.",
+      "status": "scored",
+      "answer": "I don't know based on the documentation.",
+      "cited_sources": [],
+      "retrieved_sources": [
+        {
+          "source": "data/raw/alternatives.md",
+          "heading": "[Flask](https://flask.palletsprojects.com)",
+          "score": 0.032
+        },
+        {
+          "source": "data/raw/tutorial/dependencies/index.md",
+          "heading": "Simple and Powerful",
+          "score": 0.031
+        },
+        {
+          "source": "data/raw/alternatives.md",
+          "heading": "[Django REST Framework](https://www.django-rest-framework.org/)",
+          "score": 0.03
+        },
+        {
+          "source": "data/raw/tutorial/sql-databases.md",
+          "heading": "SQL (Relational) Databases",
+          "score": 0.03
+        },
+        {
+          "source": "data/raw/alternatives.md",
+          "heading": "[Starlette](https://starlette.dev/)",
+          "score": 0.027
+        }
+      ],
+      "retrieval_hit": null,
+      "answer_in_context": null,
+      "context_judge_raw": null,
+      "refused": true,
+      "verdict": null,
+      "hallucination": false,
+      "judge_raw": null,
+      "error": null
+    },
+    {
+      "id": "q046",
+      "question": "How do I deploy a FastAPI application to Vercel step by step?",
+      "answerable": false,
+      "expected_source": null,
+      "reference_answer": "I don't know based on the documentation.",
+      "status": "scored",
+      "answer": "I don't know based on the documentation.",
+      "cited_sources": [],
+      "retrieved_sources": [
+        {
+          "source": "data/raw/tutorial/first-steps.md",
+          "heading": "Recap",
+          "score": 0.031
+        },
+        {
+          "source": "data/raw/tutorial/index.md",
+          "heading": "Run the code",
+          "score": 0.031
+        },
+        {
+          "source": "data/raw/deployment/index.md",
+          "heading": "Deployment Strategies",
+          "score": 0.029
+        },
+        {
+          "source": "data/raw/tutorial/first-steps.md",
+          "heading": "Step 1: import `FastAPI`",
+          "score": 0.029
+        },
+        {
+          "source": "data/raw/deployment/fastapicloud.md",
+          "heading": "About FastAPI Cloud",
+          "score": 0.026
+        }
+      ],
+      "retrieval_hit": null,
+      "answer_in_context": null,
+      "context_judge_raw": null,
+      "refused": true,
+      "verdict": null,
+      "hallucination": false,
+      "judge_raw": null,
+      "error": null
+    },
+    {
+      "id": "q047",
+      "question": "How do I schedule cron jobs inside FastAPI itself, without an external scheduler?",
+      "answerable": false,
+      "expected_source": null,
+      "reference_answer": "I don't know based on the documentation.",
+      "status": "scored",
+      "answer": "I don't know based on the documentation.",
+      "cited_sources": [],
+      "retrieved_sources": [
+        {
+          "source": "data/raw/reference/background.md",
+          "heading": "Background Tasks - `BackgroundTasks`",
+          "score": 0.031
+        },
+        {
+          "source": "data/raw/async.md",
+          "heading": "More technical details",
+          "score": 0.016
+        },
+        {
+          "source": "data/raw/tutorial/dependencies/classes-as-dependencies.md",
+          "heading": "Shortcut",
+          "score": 0.016
+        },
+        {
+          "source": "data/raw/tutorial/index.md",
+          "heading": "Run the code",
+          "score": 0.016
+        },
+        {
+          "source": "data/raw/history-design-future.md",
+          "heading": "Alternatives",
+          "score": 0.016
+        }
+      ],
+      "retrieval_hit": null,
+      "answer_in_context": null,
+      "context_judge_raw": null,
+      "refused": true,
+      "verdict": null,
+      "hallucination": false,
+      "judge_raw": null,
+      "error": null
+    },
+    {
+      "id": "q048",
+      "question": "How do I render PHP Twig templates from a FastAPI endpoint?",
+      "answerable": false,
+      "expected_source": null,
+      "reference_answer": "I don't know based on the documentation.",
+      "status": "scored",
+      "answer": "I don't know based on the documentation.",
+      "cited_sources": [],
+      "retrieved_sources": [
+        {
+          "source": "data/raw/advanced/templates.md",
+          "heading": "Using `Jinja2Templates`",
+          "score": 0.033
+        },
+        {
+          "source": "data/raw/reference/templating.md",
+          "heading": "Templating - `Jinja2Templates`",
+          "score": 0.033
+        },
+        {
+          "source": "data/raw/advanced/templates.md",
+          "heading": "URL paths in templates",
+          "score": 0.031
+        },
+        {
+          "source": "data/raw/reference/responses.md",
+          "heading": "FastAPI Responses",
+          "score": 0.028
+        },
+        {
+          "source": "data/raw/alternatives.md",
+          "heading": "[APIStar](https://github.com/encode/apistar) (<= 0.5)",
+          "score": 0.024
+        }
+      ],
+      "retrieval_hit": null,
+      "answer_in_context": null,
+      "context_judge_raw": null,
+      "refused": true,
+      "verdict": null,
+      "hallucination": false,
+      "judge_raw": null,
+      "error": null
+    },
+    {
+      "id": "q049",
+      "question": "How do I add GraphQL subscriptions to a FastAPI application using built-in GraphQL support?",
+      "answerable": false,
+      "expected_source": null,
+      "reference_answer": "I don't know based on the documentation.",
+      "status": "scored",
+      "answer": "I don't know based on the documentation.",
+      "cited_sources": [],
+      "retrieved_sources": [
+        {
+          "source": "data/raw/how-to/graphql.md",
+          "heading": "Older `GraphQLApp` from Starlette",
+          "score": 0.033
+        },
+        {
+          "source": "data/raw/how-to/graphql.md",
+          "heading": "GraphQL Libraries",
+          "score": 0.032
+        },
+        {
+          "source": "data/raw/release-notes.md",
+          "heading": "Breaking Changes - Upgrade",
+          "score": 0.031
+        },
+        {
+          "source": "data/raw/release-notes.md",
+          "heading": "Docs",
+          "score": 0.031
+        },
+        {
+          "source": "data/raw/release-notes.md",
+          "heading": "0.5.1 (2019-02-18)",
+          "score": 0.028
+        }
+      ],
+      "retrieval_hit": null,
+      "answer_in_context": null,
+      "context_judge_raw": null,
+      "refused": true,
+      "verdict": null,
+      "hallucination": false,
+      "judge_raw": null,
+      "error": null
+    },
+    {
+      "id": "q050",
+      "question": "How do I send email using FastAPI's built-in SMTP support?",
+      "answerable": false,
+      "expected_source": null,
+      "reference_answer": "I don't know based on the documentation.",
+      "status": "scored",
+      "answer": "I don't know based on the documentation.",
+      "cited_sources": [],
+      "retrieved_sources": [
+        {
+          "source": "data/raw/advanced/generate-clients.md",
+          "heading": "Using the SDK",
+          "score": 0.033
+        },
+        {
+          "source": "data/raw/help-fastapi.md",
+          "heading": "Follow the author",
+          "score": 0.029
+        },
+        {
+          "source": "data/raw/advanced/generate-clients.md",
+          "heading": "Open Source SDK Generators",
+          "score": 0.026
+        },
+        {
+          "source": "data/raw/advanced/dataclasses.md",
+          "heading": "Using Dataclasses",
+          "score": 0.016
+        },
+        {
+          "source": "data/raw/release-notes.md",
+          "heading": "Features",
+          "score": 0.016
+        }
+      ],
+      "retrieval_hit": null,
+      "answer_in_context": null,
+      "context_judge_raw": null,
+      "refused": true,
+      "verdict": null,
+      "hallucination": false,
+      "judge_raw": null,
+      "error": null
+    }
+  ]
+}
