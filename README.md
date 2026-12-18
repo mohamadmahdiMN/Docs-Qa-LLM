@@ -16,6 +16,17 @@ cites passages like `[1]`, `[2]`, and shows the full cited passages.
 - **Health check:** on startup the app makes one tiny LLM call and logs whether
   the provider is reachable (never logs the key). If unreachable, it switches to
   a clear passages-only mode.
+- **Classified AI failures:** every failed LLM try is logged with a category
+  (`quota_or_rate_limit`, `overloaded`, `region_blocked`, `auth_or_key`,
+  `model_not_found`, `timeout`, `other`), the HTTP status, a short provider
+  message, and the elapsed seconds — never the API key or the prompt. Visitors
+  see a cause-specific message for quota and busy/timeout failures, and the
+  footer shows `AI answer service: reachable / limit reached / unavailable`
+  from the last call. One answer call has a 30-second time budget (retries and
+  fallback included); on quota/overloaded failures the optional fallback model
+  (`LLM_FALLBACK_MODEL`) gets one try. Gemini's default fallback is
+  `gemini-3.1-flash-lite`, taken from the official pricing docs (Standard Free
+  Tier, checked 2026-12-18).
 - **Clean startup:** the search index is rebuilt automatically on first start
   from `data/chunks.jsonl`; the embedding model is downloaded and cached
   automatically, with a loading message in the app.
@@ -64,6 +75,7 @@ python src/index.py
 | `LLM_PROVIDER` | `groq` or `gemini` | `groq` |
 | `LLM_MODEL` | Chat model name | provider default |
 | `JUDGE_MODEL` | Model used by evaluation scripts | `LLM_MODEL` |
+| `LLM_FALLBACK_MODEL` | One fallback try on quota/overloaded failures; empty disables it | provider default (`openai/gpt-oss-20b` / `gemini-3.1-flash-lite`) |
 | `GROQ_API_KEY` | Free Groq API key (when provider is `groq`) | - |
 | `GEMINI_API_KEY` | Free Gemini API key (when provider is `gemini`) | - |
 | `DAILY_QUESTION_LIMIT` | Shared daily question cap; `0` means unlimited | `200` |
@@ -139,6 +151,7 @@ LLM_MODEL = "openai/gpt-oss-120b"
 JUDGE_MODEL = "openai/gpt-oss-20b"
 GROQ_API_KEY = "your-free-groq-key"
 DAILY_QUESTION_LIMIT = 200
+# LLM_FALLBACK_MODEL = "gemini-3.1-flash-lite"  # optional; provider default used when unset
 ```
 
    Keep the keys at the top level (not inside a `[section]`) so Streamlit exposes
@@ -154,10 +167,11 @@ The first deploy installs packages (a few minutes). Then watch the app logs:
 - `Done: 919 chunks stored in data/chroma/`
 - `LLM health check: OK - groq model 'openai/gpt-oss-120b' is reachable.`
 
-The sidebar should show `Questions today (shared): 0/200` and
+The footer status line should show `Questions today (shared): 0/200` and
 `AI answer service: reachable`. If the health check fails, logs show
-`LLM health check: FAILED - ...` (without the key) and the app shows a
-passages-only notice with a **Retry AI connection** button.
+`LLM health check: FAILED - ...` plus one `LLM call failed ... category=...`
+line per failed try (without the key), and the app shows a cause-specific
+passages-only notice with a **Try again** button.
 
 Expected startup time: about 1-2 minutes for the index build plus model
 download on a fresh machine, after the Python dependencies install. Later

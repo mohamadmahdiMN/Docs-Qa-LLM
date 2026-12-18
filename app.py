@@ -46,6 +46,38 @@ SEARCH_FALLBACK_MESSAGE = (
 PASSAGES_ONLY_NOTICE = (
     AI_UNAVAILABLE_MESSAGE + "\n\n[//]: # (passages-only mode until the service recovers)"
 )
+QUOTA_MESSAGE = (
+    "The free daily limit for AI answers has been reached. It resets daily. "
+    "The matching passages are below."
+)
+BUSY_MESSAGE = (
+    "The AI service is busy right now. Try again in a minute. "
+    "The matching passages are below."
+)
+PASSAGES_ONLY_SUFFIX = "\n\n[//]: # (passages-only mode until the service recovers)"
+
+
+def llm_error_message(category):
+    """Cause-specific visitor message for an LLM failure category."""
+    if category == ans.CATEGORY_QUOTA_OR_RATE_LIMIT:
+        return QUOTA_MESSAGE
+    if category in (ans.CATEGORY_OVERLOADED, ans.CATEGORY_TIMEOUT):
+        return BUSY_MESSAGE
+    return LLM_FALLBACK_MESSAGE
+
+
+def llm_status_for_category(category):
+    """Footer status label for a failure category."""
+    if category == ans.CATEGORY_QUOTA_OR_RATE_LIMIT:
+        return "limit reached"
+    return "unavailable"
+
+
+def passages_only_message(category=None):
+    """Startup passages-only notice, cause-specific when the category is known."""
+    if category in (ans.CATEGORY_QUOTA_OR_RATE_LIMIT, ans.CATEGORY_OVERLOADED, ans.CATEGORY_TIMEOUT):
+        return llm_error_message(category) + PASSAGES_ONLY_SUFFIX
+    return PASSAGES_ONLY_NOTICE
 DONT_KNOW_INFO = (
     "### Not in the documentation\n\n"
     "This tool answers only from the FastAPI documentation, and no matching "
@@ -105,7 +137,18 @@ def check_llm():
     """Run one tiny LLM health check and log the result; keep the key out of logs."""
     ok, message = ans.health_check()
     log_line(f"LLM health check: {'OK' if ok else 'FAILED'} - {message}")
-    return {"ok": ok, "message": message}
+    category = None
+    try:
+        category = ans.get_llm_status().get("category")
+    except Exception:
+        category = None
+    if ok:
+        status = "reachable"
+    elif category == ans.CATEGORY_QUOTA_OR_RATE_LIMIT:
+        status = "limit reached"
+    else:
+        status = "unavailable"
+    return {"ok": ok, "message": message, "status": status, "category": category}
 
 
 def _parse_experiments(path=EXPERIMENTS_FILE):
@@ -212,7 +255,7 @@ def cited_passages(answer_text, sources, passages):
     return result
 
 
-def ask_question(question, llm_ready=True, on_stage=None):
+def ask_question(question, llm_ready=True, on_stage=None, llm_category=None):
     """Run the existing retrieve + answer pipeline and package a display-ready result."""
     try:
         passages = retrieval.retrieve(question, k=ans.TOP_K)
@@ -221,7 +264,11 @@ def ask_question(question, llm_ready=True, on_stage=None):
         return {"kind": "error", "message": SEARCH_FALLBACK_MESSAGE, "passages": []}
 
     if not llm_ready:
-        return {"kind": "passages_only", "message": PASSAGES_ONLY_NOTICE, "passages": passages}
+        return {
+            "kind": "passages_only",
+            "message": passages_only_message(llm_category),
+            "passages": passages,
+        }
 
     allowed, _used, limit = limits.try_consume()
     if not allowed:
@@ -231,17 +278,47 @@ def ask_question(question, llm_ready=True, on_stage=None):
         on_stage("writing")
     try:
         answer_text, cited_sources = ans.answer(question)
-    except (Exception, SystemExit):
-        # Keep the retrieved documentation visible when the LLM is unavailable.
-        return {"kind": "error", "message": LLM_FALLBACK_MESSAGE, "passages": passages}
+    except ans.LLMError as error:
+        # Keep the retrieved documentation visible; show the cause-specific
+        # message and record the category/status/elapsed for the server log.
+        category = getattr(error, "category", None) or ans.CATEGORY_OTHER
+        elapsed = getattr(error, "elapsed_seconds", None)
+        log_line(
+            "LLM answer failed "
+            f"category={category} status={getattr(error, 'status', None)} "
+            f"elapsed={elapsed if elapsed is None else round(elapsed, 1)}s "
+            f"provider_message={getattr(error, 'provider_message', None)!r}"
+        )
+        return {
+            "kind": "error",
+            "message": llm_error_message(category),
+            "passages": passages,
+            "category": category,
+            "llm_status": llm_status_for_category(category),
+        }
+    except (Exception, SystemExit) as error:
+        log_line(f"LLM answer failed category=other error={type(error).__name__}")
+        return {
+            "kind": "error",
+            "message": LLM_FALLBACK_MESSAGE,
+            "passages": passages,
+            "category": ans.CATEGORY_OTHER,
+            "llm_status": "unavailable",
+        }
 
     if answer_text == ans.DONT_KNOW:
-        return {"kind": "dont_know", "answer": answer_text, "sources": []}
+        return {
+            "kind": "dont_know",
+            "answer": answer_text,
+            "sources": [],
+            "llm_status": "reachable",
+        }
 
     return {
         "kind": "answer",
         "answer": answer_text,
         "sources": cited_passages(answer_text, cited_sources, passages),
+        "llm_status": "reachable",
     }
 
 
@@ -414,6 +491,8 @@ def main():
         st.session_state.last_result = None
     if "auto_ask" not in st.session_state:
         st.session_state.auto_ask = False
+    if "llm_status" not in st.session_state:
+        st.session_state.llm_status = None
 
     try:
         prepare_runtime()
@@ -425,6 +504,11 @@ def main():
 
     llm_status = check_llm()
     llm_ready = bool(llm_status["ok"])
+    llm_category = llm_status.get("category")
+    if st.session_state.llm_status is None:
+        st.session_state.llm_status = llm_status.get("status") or (
+            "reachable" if llm_ready else "unavailable"
+        )
     used_today, daily_limit = limits.usage_summary()
 
     # Kept hidden by theme.css so the existing AppTest title check still passes;
@@ -497,7 +581,10 @@ def main():
                 question_to_ask,
                 llm_ready=llm_ready,
                 on_stage=show_stage,
+                llm_category=llm_category,
             )
+            if st.session_state.last_result.get("llm_status"):
+                st.session_state.llm_status = st.session_state.last_result["llm_status"]
             status_slot.empty()
             if st.session_state.questions_used >= MAX_QUESTIONS:
                 st.warning(LIMIT_MESSAGE, icon=None)
@@ -506,7 +593,7 @@ def main():
     if not llm_ready:
         if not result:
             with st.container(key="runtime-notice"):
-                st.warning(PASSAGES_ONLY_NOTICE, icon=None)
+                st.warning(passages_only_message(llm_category), icon=None)
                 if st.button("Try again", key="retry_ai"):
                     check_llm.clear()
                     st.rerun()
@@ -557,6 +644,7 @@ def main():
         st.markdown(how_it_works_html(), unsafe_allow_html=True)
         with st.container(horizontal=True, wrap=True, key="status"):
             st.caption(f"Questions asked this session: {st.session_state.questions_used}/{MAX_QUESTIONS}")
+            st.caption(f"AI answer service: {st.session_state.llm_status}")
             if daily_limit:
                 st.caption(f"Questions today (shared): {used_today}/{daily_limit}")
             else:
