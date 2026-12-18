@@ -1,0 +1,15 @@
+[client]
+toolbarMode = "minimal"
+
+[theme]
+base = "light"
+primaryColor = "#00796B"
+backgroundColor = "#F3F7F7"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#102327"
+linkColor = "#00796B"
+font = "IBM Plex Sans:https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap"
+headingFont = "Bricolage Grotesque:https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap"
+codeFont = "monospace"
+baseRadius = "10px"
+buttonRadius = "10px"

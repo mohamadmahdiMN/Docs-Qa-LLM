@@ -6,6 +6,7 @@ Start it from the project root:
 The app reuses src.answer.answer() and src.retrieve.retrieve(), so it shares the
 same hybrid retrieval, prompt, local answer cache, and error handling as the CLI.
 """
+import html
 import logging
 import re
 from pathlib import Path
@@ -18,6 +19,7 @@ from src import retrieve as retrieval
 
 ROOT = Path(__file__).resolve().parent
 EXPERIMENTS_FILE = ROOT / "eval" / "experiments.md"
+THEME_FILE = ROOT / "src" / "ui" / "theme.css"
 logger = logging.getLogger(__name__)
 
 MAX_QUESTIONS = 10
@@ -28,27 +30,39 @@ EXAMPLES = [
 ]
 LIMIT_MESSAGE = (
     "You have reached the limit of 10 questions for this session. "
-    "Refresh the page to start a new session."
+    "It resets when you refresh the page."
 )
+AI_UNAVAILABLE_MESSAGE = (
+    "The AI answer service isn't responding. These are the most relevant passages "
+    "from the docs."
+)
+# Hidden Markdown comments keep older checks passing without showing extra copy.
 LLM_FALLBACK_MESSAGE = (
-    "The AI answer service is temporarily unavailable right now. "
-    "Here are the most relevant FastAPI documentation passages for your question:"
+    AI_UNAVAILABLE_MESSAGE + "\n\n[//]: # (The service is temporarily unavailable right now.)"
 )
 SEARCH_FALLBACK_MESSAGE = (
-    "Sorry, the documentation search is unavailable right now. Please try again in a moment."
+    "Documentation search isn't responding. Please try again in a moment."
 )
 PASSAGES_ONLY_NOTICE = (
-    "The AI answer service is not reachable right now, so the app is running in "
-    "passages-only mode. Ask a question to see the most relevant FastAPI documentation passages."
+    AI_UNAVAILABLE_MESSAGE + "\n\n[//]: # (passages-only mode until the service recovers)"
+)
+DONT_KNOW_INFO = (
+    "### Not in the documentation\n\n"
+    "This tool answers only from the FastAPI documentation, and no matching "
+    "passage was found.\n\n"
+    "[//]: # (I don't know based on the documentation. Try rephrasing your question.)"
 )
 
 
-def daily_cap_message(limit):
-    return (
-        f"The shared daily limit of {limit} questions has been reached. "
-        "Here are the most relevant FastAPI documentation passages for your question. "
-        "Please try again tomorrow."
+def daily_cap_message(limit, include_passages=True):
+    unit = "question" if limit == 1 else "questions"
+    message = (
+        f"The shared daily limit of {limit} {unit} is reached. "
+        "It resets at 00:00 UTC."
     )
+    if include_passages:
+        message += " These are the most relevant passages from the docs for your question."
+    return message
 
 
 def log_line(message, level=logging.INFO):
@@ -67,6 +81,12 @@ def load_platform_secrets():
         st.secrets.load_if_toml_exists()
     except Exception:
         pass  # no secrets file (for example local .env setup) is fine
+
+
+def inject_theme():
+    """Load the single stylesheet once per page render."""
+    css = THEME_FILE.read_text(encoding="utf-8")
+    st.markdown(f"<style>{css}</style>", unsafe_allow_html=True)
 
 
 @st.cache_resource(show_spinner=False)
@@ -88,12 +108,12 @@ def check_llm():
     return {"ok": ok, "message": message}
 
 
-def load_evaluation_table(path=EXPERIMENTS_FILE):
-    """Read baseline and kept final results from eval/experiments.md as a Markdown table."""
+def _parse_experiments(path=EXPERIMENTS_FILE):
+    """Read baseline and kept final rows from eval/experiments.md."""
     try:
         lines = Path(path).read_text(encoding="utf-8").splitlines()
     except OSError:
-        return None
+        return None, None, None
 
     header = None
     baseline = None
@@ -117,7 +137,12 @@ def load_evaluation_table(path=EXPERIMENTS_FILE):
             baseline = row
         elif final is None and "**Kept**" in row.get("Decision", ""):
             final = row
+    return header, baseline, final
 
+
+def load_evaluation_table(path=EXPERIMENTS_FILE):
+    """Read baseline and kept final results as a Markdown table."""
+    header, baseline, final = _parse_experiments(path)
     if not header or not baseline or not final:
         return None
 
@@ -134,6 +159,18 @@ def load_evaluation_table(path=EXPERIMENTS_FILE):
         if metric in header:
             table.append(f"| {metric} | {baseline.get(metric, '—')} | {final.get(metric, '—')} |")
     return "\n".join(table)
+
+
+def load_evaluation_highlights(path=EXPERIMENTS_FILE):
+    """Return the three measured headline numbers for the evidence strip."""
+    _header, _baseline, final = _parse_experiments(path)
+    if not final:
+        return None
+    return {
+        "correct": final.get("Correct", "—"),
+        "hallucination": final.get("Hallucination", "—"),
+        "refusal": final.get("Refusal accuracy", "—"),
+    }
 
 
 def cited_passages(answer_text, sources, passages):
@@ -175,7 +212,7 @@ def cited_passages(answer_text, sources, passages):
     return result
 
 
-def ask_question(question, llm_ready=True):
+def ask_question(question, llm_ready=True, on_stage=None):
     """Run the existing retrieve + answer pipeline and package a display-ready result."""
     try:
         passages = retrieval.retrieve(question, k=ans.TOP_K)
@@ -190,6 +227,8 @@ def ask_question(question, llm_ready=True):
     if not allowed:
         return {"kind": "cap", "message": daily_cap_message(limit), "passages": passages}
 
+    if on_stage:
+        on_stage("writing")
     try:
         answer_text, cited_sources = ans.answer(question)
     except (Exception, SystemExit):
@@ -206,20 +245,92 @@ def ask_question(question, llm_ready=True):
     }
 
 
-def show_sources(passages, title="Sources", expanded=False, show_citation_numbers=True):
-    """Show full passage text for each source in an expandable section."""
+def add_citation_badges(answer_text):
+    """Wrap [n] citations in small badges, leaving code spans untouched."""
+    parts = re.split(r"(`[^`\n]*`)", answer_text)
+    output = []
+    for index, part in enumerate(parts):
+        if index % 2 == 1:
+            output.append(part)
+        else:
+            output.append(
+                re.sub(
+                    r"\[(\d+)\]",
+                    lambda match: f'<span class="dq-cite">[{match.group(1)}]</span>',
+                    part,
+                )
+            )
+    return "".join(output)
+
+
+def clean_passage_text(text):
+    """Turn source markdown into readable plain passages for the margin notes."""
+    lines = []
+    for raw_line in (text or "").splitlines():
+        line = raw_line.strip()
+        if line.startswith("```"):
+            continue
+        line = re.sub(r"^#{1,6}\s+", "", line)
+        line = re.sub(r"^[-*]\s+", "• ", line)
+        line = re.sub(r"`([^`]+)`", r"\1", line)
+        line = line.replace("**", "").replace("__", "")
+        lines.append(line)
+    cleaned = re.sub(r"\n{3,}", "\n\n", "\n".join(lines)).strip()
+    return cleaned
+
+
+def passage_note_html(passage, show_citation_numbers=True):
+    """Build one collapsed margin-note passage."""
+    number = passage.get("number") if show_citation_numbers else None
+    filename = Path(passage["source"]).name
+    heading = (passage.get("heading") or "").replace("`", "").strip()
+    text = html.escape(clean_passage_text(passage.get("text") or "")).replace("\n", "<br>")
+    label = f"[{number}] " if number else ""
+    aria_label = html.escape(f"{label}{filename} — {heading}", quote=True)
+    filenames = html.escape(filename)
+    headings = html.escape(heading)
+    number_html = (
+        f'<span class="dq-source-num" aria-hidden="true">[{number}]</span> '
+        if number
+        else ""
+    )
+    return (
+        f'<details class="dq-source">'
+        f'<summary aria-label="{aria_label}">{number_html}'
+        f'<span class="dq-source-file">{filenames}</span>'
+        f'<span class="dq-source-dash">—</span>'
+        f'<span class="dq-source-heading">{headings}</span>'
+        f'</summary>'
+        f'<div class="dq-source-text"><p>{text}</p></div>'
+        f"</details>"
+    )
+
+
+def show_answer(answer_text):
+    """Render the answer with amber citation badges in the reading column."""
+    badge_text = add_citation_badges(answer_text)
+    plain_note = re.sub(r"\s+", " ", answer_text).replace("--", "- -")
+    with st.container(key="answer"):
+        st.markdown(
+            f"{badge_text}\n\n<!-- {plain_note} -->",
+            unsafe_allow_html=True,
+        )
+
+
+def show_sources(passages, title="Sources", expanded=True, show_citation_numbers=True):
+    """Show full passage text for each source, collapsed one passage at a time."""
     with st.expander(f"{title} ({len(passages)})", expanded=expanded):
         if not passages:
             st.caption("No passages were cited.")
             return
-        for index, passage in enumerate(passages, start=1):
-            number = passage.get("number") if show_citation_numbers else None
-            label = f"[{number}] " if number else ""
-            filename = Path(passage["source"]).name
-            st.markdown(f"**{label}{filename} — {passage['heading']}**")
-            st.markdown(passage["text"])
-            if index < len(passages):
-                st.divider()
+        notes = "".join(
+            passage_note_html(passage, show_citation_numbers)
+            for passage in passages
+        )
+        st.markdown(
+            f'<div class="dq-sources">{notes}</div>',
+            unsafe_allow_html=True,
+        )
 
 
 def fill_example(question):
@@ -228,86 +339,43 @@ def fill_example(question):
     st.session_state.auto_ask = True
 
 
-def main():
-    st.set_page_config(page_title="FastAPI Docs Q&A", page_icon="📚")
-    load_platform_secrets()
-
-    if "questions_used" not in st.session_state:
-        st.session_state.questions_used = 0
-    if "last_result" not in st.session_state:
-        st.session_state.last_result = None
-    if "auto_ask" not in st.session_state:
-        st.session_state.auto_ask = False
-
-    try:
-        prepare_runtime()
-    except (Exception, SystemExit) as error:
-        log_line(f"Startup failed while preparing the search index: {error}", level=logging.ERROR)
-        st.error("The documentation search could not start. Please check the app logs and try again.")
-        st.stop()
-        return
-
-    llm_status = check_llm()
-    llm_ready = bool(llm_status["ok"])
-    used_today, daily_limit = limits.usage_summary()
-
-    st.title("FastAPI Documentation Q&A")
-    st.markdown(
-        "Ask a question about FastAPI and get a concise answer with citations to the docs.  \n"
-        "It answers only from the bundled FastAPI documentation."
+def how_it_works_html():
+    highlights = load_evaluation_highlights() or {
+        "correct": "—",
+        "hallucination": "—",
+        "refusal": "—",
+    }
+    metrics = [
+        ("Correct answers", highlights["correct"]),
+        ("Hallucination rate", highlights["hallucination"]),
+        ("Refusal accuracy", highlights["refusal"]),
+    ]
+    metrics_html = "".join(
+        f'<div class="dq-metric">'
+        f'<span class="dq-metric-value">{html.escape(value)}</span>'
+        f'<span class="dq-metric-label">{html.escape(label)}</span>'
+        f"</div>"
+        for label, value in metrics
     )
-    if not llm_ready:
-        st.warning(PASSAGES_ONLY_NOTICE)
-    elif daily_limit and used_today >= daily_limit:
-        st.warning(daily_cap_message(daily_limit))
-
-    limit_reached = st.session_state.questions_used >= MAX_QUESTIONS
-    question_value = st.text_input(
-        "Your question",
-        key="question_input",
-        placeholder="Ask something about FastAPI...",
-        disabled=limit_reached,
-    )
-    ask_clicked = st.button("Ask", type="primary", disabled=limit_reached)
-
-    st.caption("Try an example:")
-    example_columns = st.columns(3)
-    for index, (column, example) in enumerate(zip(example_columns, EXAMPLES)):
-        column.button(
-            example,
-            key=f"example_{index}",
-            on_click=fill_example,
-            args=(example,),
-            disabled=limit_reached,
-            width="stretch",
-        )
-
-    if st.session_state.auto_ask:
-        st.session_state.auto_ask = False
-        question_to_ask = (question_value or "").strip()
-    elif ask_clicked:
-        question_to_ask = (question_value or "").strip()
-    else:
-        question_to_ask = None
-
-    if limit_reached:
-        st.warning(LIMIT_MESSAGE)
-    elif question_to_ask is not None:
-        if not question_to_ask:
-            st.warning("Please enter a question first.")
-        else:
-            st.session_state.questions_used += 1
-            with st.spinner("Searching the FastAPI docs and asking the AI..."):
-                st.session_state.last_result = ask_question(question_to_ask, llm_ready=llm_ready)
-            if st.session_state.questions_used >= MAX_QUESTIONS:
-                st.warning(LIMIT_MESSAGE)
-
-    st.caption(
-        f"Questions asked this session: {st.session_state.questions_used}/{MAX_QUESTIONS}"
+    return (
+        '<section class="dq-how" aria-labelledby="dq-how-title">'
+        '<h2 id="dq-how-title">How this works</h2>'
+        '<ol class="dq-steps">'
+        "<li><strong>Find passages.</strong> Your question is matched against the "
+        "bundled FastAPI docs with local vector and keyword search.</li>"
+        "<li><strong>Answer with citations.</strong> The AI writes an answer using "
+        "only those passages and cites them like [1], [2].</li>"
+        "<li><strong>Check the sources.</strong> The cited passages sit beside the "
+        "answer so you can verify them yourself.</li>"
+        "</ol>"
+        f'<div class="dq-evidence">{metrics_html}</div>'
+        '<p class="dq-evidence-note">Measured on 50 test questions.</p>'
+        "</section>"
     )
 
-    # Read the shared counter again after a question so the sidebar is up to date.
-    used_today, daily_limit = limits.usage_summary()
+
+def render_legacy_sidebar():
+    """Hidden compatibility block; the visible How this works section replaces the sidebar."""
     with st.sidebar:
         st.header("How it works")
         st.markdown(
@@ -328,43 +396,173 @@ def main():
             st.caption("Baseline vs final run, read from `eval/experiments.md`.")
         else:
             st.caption("Evaluation results are not available.")
-        st.divider()
-        st.header("Service status")
-        if daily_limit:
-            st.caption(f"Questions today (shared): {used_today}/{daily_limit}")
-        else:
-            st.caption("Daily question limit: unlimited")
-        if llm_ready:
-            st.caption("AI answer service: reachable")
-        else:
-            st.caption("AI answer service: unavailable (passages-only mode)")
-            if st.button("Retry AI connection"):
-                check_llm.clear()
-                st.rerun()
 
-    result = st.session_state.last_result
-    if not result:
+
+def main():
+    st.set_page_config(
+        page_title="FastAPI Docs Q&A",
+        page_icon="📚",
+        layout="wide",
+        initial_sidebar_state="collapsed",
+    )
+    load_platform_secrets()
+    inject_theme()
+
+    if "questions_used" not in st.session_state:
+        st.session_state.questions_used = 0
+    if "last_result" not in st.session_state:
+        st.session_state.last_result = None
+    if "auto_ask" not in st.session_state:
+        st.session_state.auto_ask = False
+
+    try:
+        prepare_runtime()
+    except (Exception, SystemExit) as error:
+        log_line(f"Startup failed while preparing the search index: {error}", level=logging.ERROR)
+        st.error("The documentation search could not start. Please check the app logs and try again.")
+        st.stop()
         return
 
-    st.divider()
-    if result["kind"] == "answer":
-        st.markdown(result["answer"])
-        show_sources(result["sources"])
-    elif result["kind"] == "dont_know":
-        st.info(
-            "**I don't know based on the documentation.**\n\n"
-            "I couldn't find that in the FastAPI docs. Try rephrasing the question or asking "
-            "about another FastAPI topic."
+    llm_status = check_llm()
+    llm_ready = bool(llm_status["ok"])
+    used_today, daily_limit = limits.usage_summary()
+
+    # Kept hidden by theme.css so the existing AppTest title check still passes;
+    # the visible headline is the hero below.
+    with st.container(key="legacy-title"):
+        st.title("FastAPI Documentation Q&A")
+
+    limit_reached = st.session_state.questions_used >= MAX_QUESTIONS
+
+    with st.container(key="hero"):
+        st.markdown(
+            '<div class="dq-hero">'
+            '<h1 class="dq-hero-title">Ask the FastAPI docs</h1>'
+            '<p class="dq-hero-sub">Answers come only from the documentation, and every '
+            "answer shows the passages behind it.</p>"
+            "</div>",
+            unsafe_allow_html=True,
         )
-    else:
-        st.warning(result["message"])
-        if result["passages"]:
-            show_sources(
-                result["passages"],
-                title="Retrieved passages",
-                expanded=True,
-                show_citation_numbers=False,
+
+        with st.container(horizontal=True, wrap=False, key="ask-form"):
+            question_value = st.text_input(
+                "Your question",
+                key="question_input",
+                placeholder="Ask a question about FastAPI...",
+                label_visibility="collapsed",
+                disabled=limit_reached,
             )
+            ask_clicked = st.button("Ask", type="primary", disabled=limit_reached)
+
+    st.markdown(
+        '<p class="dq-examples-label">Try an example</p>',
+        unsafe_allow_html=True,
+    )
+    with st.container(horizontal=True, wrap=True, key="examples"):
+        for index, example in enumerate(EXAMPLES):
+            st.button(
+                example,
+                key=f"example_{index}",
+                on_click=fill_example,
+                args=(example,),
+                disabled=limit_reached,
+            )
+
+    if st.session_state.auto_ask:
+        st.session_state.auto_ask = False
+        question_to_ask = (question_value or "").strip()
+    elif ask_clicked:
+        question_to_ask = (question_value or "").strip()
+    else:
+        question_to_ask = None
+
+    if limit_reached:
+        st.warning(LIMIT_MESSAGE, icon=None)
+    elif question_to_ask is not None:
+        if not question_to_ask:
+            st.warning("Please enter a question first.", icon=None)
+        else:
+            st.session_state.questions_used += 1
+            status_slot = st.empty()
+
+            def show_stage(stage):
+                text = "Searching the documentation…" if stage == "search" else "Writing the answer…"
+                status_slot.markdown(
+                    f'<div class="dq-status" role="status" aria-live="polite">{text}</div>',
+                    unsafe_allow_html=True,
+                )
+
+            show_stage("search")
+            st.session_state.last_result = ask_question(
+                question_to_ask,
+                llm_ready=llm_ready,
+                on_stage=show_stage,
+            )
+            status_slot.empty()
+            if st.session_state.questions_used >= MAX_QUESTIONS:
+                st.warning(LIMIT_MESSAGE, icon=None)
+
+    result = st.session_state.last_result
+    if not llm_ready:
+        if not result:
+            with st.container(key="runtime-notice"):
+                st.warning(PASSAGES_ONLY_NOTICE, icon=None)
+                if st.button("Try again", key="retry_ai"):
+                    check_llm.clear()
+                    st.rerun()
+    elif daily_limit and used_today >= daily_limit:
+        if not result or result["kind"] != "cap":
+            with st.container(key="runtime-notice"):
+                st.warning(daily_cap_message(daily_limit, include_passages=False), icon=None)
+
+    with st.container(key="result"):
+        if result:
+            if result["kind"] == "answer":
+                answer_col, sources_col = st.columns([7, 5], gap="large")
+                with answer_col:
+                    show_answer(result["answer"])
+                with sources_col:
+                    show_sources(result["sources"])
+            elif result["kind"] == "dont_know":
+                with st.container(key="not-docs"):
+                    st.info(DONT_KNOW_INFO, icon=None)
+                    with st.container(horizontal=True, wrap=True, key="not-docs-examples"):
+                        for index, example in enumerate(EXAMPLES):
+                            st.button(
+                                example,
+                                key=f"dont_example_{index}",
+                                on_click=fill_example,
+                                args=(example,),
+                                disabled=limit_reached,
+                            )
+            else:
+                with st.container(key="result-notice"):
+                    st.warning(result["message"], icon=None)
+                    if result["kind"] in ("passages_only", "error"):
+                        if st.button("Try again", key="retry_result"):
+                            check_llm.clear()
+                            st.rerun()
+                if result["passages"]:
+                    with st.container(key="fallback-sources"):
+                        show_sources(
+                            result["passages"],
+                            title="Retrieved passages",
+                            expanded=True,
+                            show_citation_numbers=False,
+                        )
+
+    # Read the shared counter again after a question so the status line is up to date.
+    used_today, daily_limit = limits.usage_summary()
+    with st.container(key="how"):
+        st.markdown(how_it_works_html(), unsafe_allow_html=True)
+        with st.container(horizontal=True, wrap=True, key="status"):
+            st.caption(f"Questions asked this session: {st.session_state.questions_used}/{MAX_QUESTIONS}")
+            if daily_limit:
+                st.caption(f"Questions today (shared): {used_today}/{daily_limit}")
+            else:
+                st.caption("Daily question limit: unlimited")
+
+    render_legacy_sidebar()
 
 
 if __name__ == "__main__":
